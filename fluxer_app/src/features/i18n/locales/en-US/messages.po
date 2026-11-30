@@ -941,10 +941,25 @@ msgstr "{amount} ({currency})"
 msgid "{appCount, plural, one {# app selected for access revocation} other {# apps selected for access revocation}}"
 msgstr "{appCount, plural, one {# app selected for access revocation} other {# apps selected for access revocation}}"
 
+#. Security warning in the confirmation dialog for revoking OAuth application authorizations. appCount is the number of selected applications.
+#: src/features/user/components/modals/tabs/AuthorizedAppsTab.tsx
+msgid "{appCount, plural, one {This will revoke access for # selected application. It will no longer be able to access your account.} other {This will revoke access for # selected applications. They will no longer be able to access your account.}}"
+msgstr "{appCount, plural, one {This will revoke access for # selected application. It will no longer be able to access your account.} other {This will revoke access for # selected applications. They will no longer be able to access your account.}}"
+
+#. Tooltip on the desktop tray or menu bar icon while there are unread messages. {appName} is the desktop app name (typically Fluxer). {description} is the unread summary, such as "Unread messages: 3". Change the separator only if your language needs it.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "{appName} - {description}"
+msgstr "{appName} - {description}"
+
 #. Native desktop dialog headline on installs that cannot update themselves. {version} is the new version number.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} {version} is available."
 msgstr "{appName} {version} is available."
+
+#. Title of the desktop window that holds the popped out Quick CSS editor. {appName} is the desktop app name (typically Fluxer). Use the same term for Quick CSS as in Settings > Themes.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "{appName} | Quick CSS"
+msgstr "{appName} | Quick CSS"
 
 #. Body of the native dialog shown when the desktop app has repeatedly failed to load. {appName} is the desktop app name (typically Fluxer). The app keeps retrying on its own while the dialog is open.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -981,6 +996,11 @@ msgstr "{appName} couldn't check for updates."
 msgid "{appName} couldn't finish updating."
 msgstr "{appName} couldn't finish updating."
 
+#. Explanation in the desktop update window when the update server cannot be reached and the app cannot open without an update. {appName} is the desktop app name (typically Fluxer).
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "{appName} couldn't reach its update server to download app files. Check your internet connection, proxy or firewall. {appName} keeps retrying."
+msgstr "{appName} couldn't reach its update server to download app files. Check your internet connection, proxy or firewall. {appName} keeps retrying."
+
 #. Title of the native error dialog shown when the desktop app cannot boot. {appName} is the desktop app name (typically Fluxer).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} failed to start"
@@ -990,6 +1010,11 @@ msgstr "{appName} failed to start"
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} is up to date."
 msgstr "{appName} is up to date."
+
+#. Title of the small desktop window that checks for and installs updates before the app opens. {appName} is the desktop app name (typically Fluxer).
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "{appName} Updater"
+msgstr "{appName} Updater"
 
 #. Native desktop dialog body under the update available headline when only the app files update. The window reloads and the app itself keeps running.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -1016,6 +1041,13 @@ msgstr "{authorName} sent a sticker"
 msgid "{authorName} sent an embed"
 msgstr "{authorName} sent an embed"
 
+#. Name of the message author shown before a short message preview, followed by the message text. {authorName} is a display name or the translated word for You. Keep the punctuation your language uses between a name and a quoted message.
+#. Name of the message author shown before a short message preview, followed by the message text. {authorName} is a display name or the translated word for You. Keep the punctuation your language uses between a name and a quoted message.
+#: src/features/channel/components/direct_message/DMListItem.tsx
+#: src/features/forum/utils/ForumMessageDescriptors.ts
+msgid "{authorName}:"
+msgstr "{authorName}:"
+
 #. Confirmation body when the recipient prefers no @mention on replies but the user enabled it. authorNickname is the recipient display name. The @ character is literal.
 #: src/features/channel/components/ChannelReplyBar.tsx
 msgid "{authorNickname} prefers replies without an @mention. Send with the mention anyway?"
@@ -1026,7 +1058,6 @@ msgstr "{authorNickname} prefers replies without an @mention. Send with the ment
 msgid "{authorNickname} prefers to be @mentioned on replies. Send without the mention anyway?"
 msgstr "{authorNickname} prefers to be @mentioned on replies. Send without the mention anyway?"
 
-#. Label in the background image gallery modal. Preserve {backgroundCount}, {maxBackgroundImages}; they are inserted by code.
 #. Label in the background image gallery modal. Preserve {backgroundCount}, {maxBackgroundImages}; they are inserted by code.
 #: src/features/theme/components/modals/BackgroundImageGalleryModal.tsx
 msgid "{backgroundCount} / {maxBackgroundImages} {backgroundCount, plural, one {custom background} other {custom backgrounds}}"
@@ -1590,6 +1621,11 @@ msgstr "{expressionName} is a custom emoji from this community. Members can use 
 msgid "{expressionName} is a custom sticker from this community. Members can use it here."
 msgstr "{expressionName} is a custom sticker from this community. Members can use it here."
 
+#. File type filter in the desktop save dialog on Windows and Linux. {extension} is an uppercase file extension such as PNG or PDF.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "{extension} file"
+msgstr "{extension} file"
+
 #. Time window preset label shown as a standalone duration in option lists. The number is interpolated.
 #: src/features/app/config/TimeWindowPresets.ts
 msgid "{fifteenMinutes} minutes"
@@ -2138,8 +2174,8 @@ msgstr "{productName} needs screen recording access. Allow screen recording in y
 
 #. Text under the date of birth heading. productName is the app name. It says the app never asks for ID or a face scan, what the date is used for, and that it cannot be changed once entered.
 #: src/features/auth/components/date_of_birth/DateOfBirthGate.tsx
-msgid "{productName} only asks for your date of birth, never for ID or a face scan. It's used to check the minimum age for your country and for age-restricted content, and it isn't shown to anyone. You can't change it later, so please make sure it's right."
-msgstr "{productName} only asks for your date of birth, never for ID or a face scan. It's used to check the minimum age for your country and for age-restricted content, and it isn't shown to anyone. You can't change it later, so please make sure it's right."
+msgid "{productName} only asks for your date of birth, never for ID or a face scan. It's used to apply the minimum age for your country and to decide which mature content you can see, and it isn't shown to anyone. You can't change it later, so please make sure it's right."
+msgstr "{productName} only asks for your date of birth, never for ID or a face scan. It's used to apply the minimum age for your country and to decide which mature content you can see, and it isn't shown to anyone. You can't change it later, so please make sure it's right."
 
 #. Title of the printed or downloaded recovery kit. productName is the app name.
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
@@ -2209,6 +2245,16 @@ msgstr "{providerName} opens in your browser. Sign in there to connect your acco
 #: src/features/messaging/utils/ReactionUtils.ts
 msgid "{reactorCount, plural, one {{emojiName} reacted by {reactors}} other {{emojiName} reacted by {reactors}}}"
 msgstr "{reactorCount, plural, one {{emojiName} reacted by {reactors}} other {{emojiName} reacted by {reactors}}}"
+
+#. Download progress in the desktop update window. {received} and {total} are already formatted numbers of megabytes. Use the local abbreviation for megabytes.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "{received} of {total} MB"
+msgstr "{received} of {total} MB"
+
+#. Download progress with the current speed in the desktop update window. {received} and {total} are already formatted numbers of megabytes. {speed} is a formatted speed such as "2.4 MB/s". Use the local abbreviation for megabytes.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "{received} of {total} MB, {speed}"
+msgstr "{received} of {total} MB, {speed}"
 
 #. Client info web build identifier line. Example: "Canary Web 2026.518.0". Preserve placeholders.
 #. Client info web build identifier shown after the desktop build when the web and desktop channels differ. Example: "Stable Web 2026.518.0". Preserve placeholders.
@@ -2467,6 +2513,16 @@ msgstr "{username} started a call."
 msgid "{username} started a thread: {threadName}"
 msgstr "{username} started a thread: {threadName}"
 
+#. Download speed in kilobytes per second in the desktop update window. {value} is an already formatted number. Use the local abbreviation.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "{value} KB/s"
+msgstr "{value} KB/s"
+
+#. Download speed in megabytes per second in the desktop update window. {value} is an already formatted number. Use the local abbreviation.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "{value} MB/s"
+msgstr "{value} MB/s"
+
 #. Screen reader value for the chat font size and group spacing sliders, shown on screen as 16px.
 #: src/features/user/components/modals/tabs/appearance_tab/ScalingTab.tsx
 msgid "{value} pixels"
@@ -2576,6 +2632,11 @@ msgstr "<0/> started a call that lasted {durationText}."
 #: src/features/channel/components/CallMessage.tsx
 msgid "<0/> started a call."
 msgstr "<0/> started a call."
+
+#. One row in the list of people who can't be added to a group DM. {name} is their display name and {reasonText} is the already translated reason. Keep the punctuation your language uses between a label and its explanation.
+#: src/features/channel/components/modals/UnaddableRecipientsConfirmModal.tsx
+msgid "<0>{name}</0><1>: {reasonText}</1>"
+msgstr "<0>{name}</0><1>: {reasonText}</1>"
 
 #: src/features/moderation/components/modals/TimeoutMemberSheet.tsx
 msgid "<0>{targetUserTag}</0> is currently timed out. You can update their timeout duration or remove the timeout."
@@ -2933,6 +2994,11 @@ msgstr "a minute"
 #: src/features/updater/commands/UpdaterModalCommands.tsx
 msgid "A new desktop version is available. Download the installer, then run it to update {productName}."
 msgstr "A new desktop version is available. Download the installer, then run it to update {productName}."
+
+#. Status line in the desktop update window when this version of the desktop app is too old to continue. A Download update button is shown below. {appName} is the desktop app name (typically Fluxer).
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "A new version of {appName} is required"
+msgstr "A new version of {appName} is required"
 
 #. Hint under the username field at sign-up on instances where usernames get a number tag. example is the username the person typed followed by a sample tag, such as anna#1234.
 #: src/features/auth/flow/identifier_first/AuthIdentifierProfileStep.tsx
@@ -4179,11 +4245,6 @@ msgstr "After you sign in, try the action again."
 msgid "After your account is deleted, you will not be able to delete the messages you sent"
 msgstr "After your account is deleted, you will not be able to delete the messages you sent"
 
-#. Label in the sensitive content settings, shown when the Fluxer app for iPhone, iPad or Android has sent the age range that the Apple or Google account shares with apps.
-#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "Age range from your Apple or Google account"
-msgstr "Age range from your Apple or Google account"
-
 #. US state name, shown next to the country name in the mature content gate.
 #: src/features/user/utils/UserGeo.ts
 msgctxt "us-state"
@@ -4305,6 +4366,11 @@ msgstr "All done"
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
 msgid "All except {count, plural, one {# community} other {# communities}}"
 msgstr "All except {count, plural, one {# community} other {# communities}}"
+
+#. File type filter in the desktop save dialog on Windows and Linux that shows files of any type.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "All files"
+msgstr "All files"
 
 #. Tab label in the friends list showing all friends.
 #: src/features/channel/components/friends/views/FriendsList.tsx
@@ -4665,6 +4731,12 @@ msgstr "Also report this message to the {productName} Safety Team"
 #: src/features/ui/keybind_hint/KeybindHint.tsx
 msgid "Alt"
 msgstr "Alt"
+
+#. Short badge on an image or video that has alt text. Opens the description on hover. Use the short abbreviation readers in your language know for alt text, at most four letters.
+#: src/features/channel/components/embeds/AltTextBadge.tsx
+msgctxt "alt text badge"
+msgid "ALT"
+msgstr "ALT"
 
 #. Form field label for the accessibility description of an image or video.
 #: src/features/expressions/components/modals/meme_form/MemeFormFields.tsx
@@ -6780,6 +6852,11 @@ msgstr "Branding"
 msgid "Brightness"
 msgstr "Brightness"
 
+#. macOS Window menu item that brings every window of the desktop app to the front. Use the standard macOS term.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Bring all to front"
+msgstr "Bring all to front"
+
 #. Plutonium page perk card body about global emojis and stickers.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Bring custom emojis and stickers from any of your communities into every chat and community you're in."
@@ -7226,6 +7303,11 @@ msgstr "Can't find {path}. Using the last loaded version."
 msgid "Can't paste image here"
 msgstr "Can't paste image here"
 
+#. Status line in the desktop update window when the update server cannot be reached. {appName} is the desktop app name (typically Fluxer).
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Can't reach the {appName} update server"
+msgstr "Can't reach the {appName} update server"
+
 #. Shown for a linked theme in Settings > Themes when its CSS file exists but cannot be read, for example because it is too large or access was removed. {path} is the full path of the CSS file.
 #: src/features/theme_settings/utils/LinkedThemeFile.ts
 msgid "Can't read {path}. Using the last loaded version."
@@ -7422,6 +7504,12 @@ msgstr "Card alignment"
 #: src/features/ui/card_alignment_controls/CardAlignmentControls.tsx
 msgid "Card alignment controls"
 msgstr "Card alignment controls"
+
+#. Screen reader role description for the slideshow in the Operator Pass checkout dialog. Screen readers announce it after the slideshow name. Use the usual accessibility term for a rotating set of slides, in lowercase where the language allows.
+#: src/features/premium/components/operator_pass/checkout/OperatorPassShowcase.tsx
+msgctxt "screen-reader-role"
+msgid "carousel"
+msgstr "carousel"
 
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
@@ -8306,6 +8394,11 @@ msgstr "Checkboxes"
 #: src/features/ui/action_menu/items/ExpressionMenuConfig.ts
 msgid "Checking access..."
 msgstr "Checking access..."
+
+#. Status line in the desktop update window shown while the app looks for updates before it opens.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Checking for updates…"
+msgstr "Checking for updates…"
 
 #. Loading state in the screen-share picker while checking macOS screen recording permission.
 #: src/features/voice/components/modals/screen_share_picker_modal/ScreenSharePickerDisplayPermissionPrompt.tsx
@@ -10254,11 +10347,6 @@ msgstr "Contact"
 msgid "Content blocked"
 msgstr "Content blocked"
 
-#. Category dropdown option in the "Explore" tab in community settings. Communities run by an individual creator.
-#: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
-msgid "Content creator"
-msgstr "Content creator"
-
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/PrivacySafetySections.ts
 msgid "Content filter"
@@ -10587,6 +10675,11 @@ msgstr "Copy details"
 #: src/features/ui/action_menu/items/voice_participant_menu_data/shared.ts
 msgid "Copy device ID"
 msgstr "Copy device ID"
+
+#. Small link button in the desktop update window that copies technical details about the update problem to the clipboard, for a support request.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Copy diagnostics"
+msgstr "Copy diagnostics"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
@@ -11017,6 +11110,11 @@ msgstr "Couldn't connect to {names}"
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online."
 msgstr "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online."
+
+#. Instance selector error shown when no Fluxer instance answered at an IP address or a name that only works on a local network, where the instance often uses a certificate it signed itself. The certificate comes over plain HTTP, so the fingerprint check guards against a swapped file. Domain and certificate URL are interpolated.
+#: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
+msgid "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online. If the instance signs its own certificate, download it from {certificateUrl}, check that its SHA-256 fingerprint matches the one the instance's admin gives you, install it on this device, then try again."
+msgstr "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online. If the instance signs its own certificate, download it from {certificateUrl}, check that its SHA-256 fingerprint matches the one the instance's admin gives you, install it on this device, then try again."
 
 #. Toast shown when joining a voice channel fails because the connection timed out or the transport dropped.
 #: src/features/voice/engine/media_engine_facade/shared.ts
@@ -14331,6 +14429,11 @@ msgstr "Download source maps"
 msgid "Download source maps so stack traces and the developer tools point at real source"
 msgstr "Download source maps so stack traces and the developer tools point at real source"
 
+#. Status line in the desktop update window when an update download stopped making progress. {seconds} counts down each second. Use the short unit for seconds so the text reads well for any number, because plural forms are not available here.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Download stalled. Retrying in {seconds} sec…"
+msgstr "Download stalled. Retrying in {seconds} sec…"
+
 #. Nagbar button label in the desktop app that opens the desktop app download page.
 #: src/features/app/components/layout/app_layout/nagbars/CorruptedInstallationNagbar.tsx
 msgid "Download the app"
@@ -14341,10 +14444,20 @@ msgstr "Download the app"
 msgid "Download the new version to update {appName}."
 msgstr "Download the new version to update {appName}."
 
+#. Button in the desktop update window that opens the download page for the new version of the desktop app in the browser.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Download update"
+msgstr "Download update"
+
 #. Media context menu action that downloads a video attachment.
 #: src/features/ui/action_menu/items/MediaMenuData.tsx
 msgid "Download video"
 msgstr "Download video"
+
+#. Status line in the desktop update window while update packages download. {current} is the package being downloaded and {total} is the number of packages. Both are already formatted numbers.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Downloading update {current} of {total}…"
+msgstr "Downloading update {current} of {total}…"
 
 #. Heading of the downloads panel.
 #: src/features/app/components/layout/NativeDownloads.tsx
@@ -14458,6 +14571,11 @@ msgstr "Drop to upload background"
 msgid "Due to mature content laws in {regionName}, mature content is not available from here."
 msgstr "Due to mature content laws in {regionName}, mature content is not available from here."
 
+#. Shown in place of a mature content channel when local law blocks it. regionName is the country or region the person is in.
+#: src/features/channel/components/MatureContentChannelGate.tsx
+msgid "Due to mature content laws in {regionName}, mature content is not available from here. <0>Learn more</0>"
+msgstr "Due to mature content laws in {regionName}, mature content is not available from here. <0>Learn more</0>"
+
 #. Body in the channel gate modal for regions where local law blocks mature content. {regionName} is a localized place name.
 #: src/features/channel/components/modals/ChannelAccessGateModal.tsx
 msgid "Due to mature content laws in {regionName}, this content is not available from here."
@@ -14466,6 +14584,10 @@ msgstr "Due to mature content laws in {regionName}, this content is not availabl
 #: src/features/moderation/components/modals/MatureMediaGateDetailsModal.tsx
 msgid "Due to mature content laws in {regionName}, this media is not available from your current region."
 msgstr "Due to mature content laws in {regionName}, this media is not available from your current region."
+
+#: src/features/moderation/components/modals/MatureMediaGateDetailsModal.tsx
+msgid "Due to mature content laws in {regionName}, this media is not available from your current region. <0>Learn more</0>"
+msgstr "Due to mature content laws in {regionName}, this media is not available from your current region. <0>Learn more</0>"
 
 #. Menu item in Settings > Themes that makes a copy of a theme.
 #: src/features/theme_settings/components/YourThemesSection.tsx
@@ -18964,6 +19086,11 @@ msgstr "Hide muted channels by default?"
 msgid "Hide my stream preview thumbnail"
 msgstr "Hide my stream preview thumbnail"
 
+#. macOS app menu item that hides every other app window. Use the standard macOS term.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Hide others"
+msgstr "Hide others"
+
 #. Tooltip / aria label on the participants-panel toggle in the voice call view (currently visible).
 #: src/features/voice/components/VoiceCallLayoutContent.tsx
 msgid "Hide participants"
@@ -20108,6 +20235,11 @@ msgstr "Install the new app"
 #: src/features/updater/commands/UpdaterModalCommands.tsx
 msgid "Installed version: {currentVersion}."
 msgstr "Installed version: {currentVersion}."
+
+#. Status line in the desktop update window while update packages install. {current} is the package being installed and {total} is the number of packages. Both are already formatted numbers.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Installing update {current} of {total}…"
+msgstr "Installing update {current} of {total}…"
 
 #. Label for the server address in the printed or downloaded recovery kit.
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
@@ -22429,6 +22561,11 @@ msgstr "Mature content not allowed"
 #: src/features/channel/components/modals/channel_tabs/channel_overview_tab/MatureContentSection.tsx
 msgid "Mature content override"
 msgstr "Mature content override"
+
+#. Label in the sensitive content settings, shown when mature content was unlocked in the Fluxer app for iPhone, iPad or Android, where the Apple or Google account confirmed that the person is an adult.
+#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
+msgid "Mature content unlocked in the Fluxer app"
+msgstr "Mature content unlocked in the Fluxer app"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the mature media gate details modal. Keep it concise.
@@ -25203,8 +25340,8 @@ msgstr "Nobody can open or write personal notes."
 
 #. Description of the invite-only registration mode in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
-msgid "Nobody can sign up on their own. You make registration links in the admin panel and send them to people."
-msgstr "Nobody can sign up on their own. You make registration links in the admin panel and send them to people."
+msgid "Nobody can sign up on their own. You make invite links in the admin panel and send them to people."
+msgstr "Nobody can sign up on their own. You make invite links in the admin panel and send them to people."
 
 #. Empty-state text in the channel and chat message reactions sheet.
 #: src/features/channel/components/MessageReactionsSheet.tsx
@@ -25317,6 +25454,11 @@ msgstr "Not assigned"
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Not available"
 msgstr "Not available"
+
+#. Explanation in the desktop update window when the computer has no free disk space left for the update files.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Not enough disk space to install the update"
+msgstr "Not enough disk space to install the update"
 
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "Not enough members"
@@ -25879,7 +26021,7 @@ msgstr "Only moderators can apply this tag."
 msgid "Only moderators can use this tag"
 msgstr "Only moderators can use this tag"
 
-#. Registration mode option where only people with a registration link can sign up.
+#. Registration mode option where only people with an invite link can sign up.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "Only people you invite"
 msgstr "Only people you invite"
@@ -26342,6 +26484,11 @@ msgstr "Open in Themes"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Open link"
 msgstr "Open link"
+
+#. Small link button in the desktop update window that opens the folder with the desktop app log files.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Open logs"
+msgstr "Open logs"
 
 #. Accessible label for the plus button that opens the textarea attachment and customization menu.
 #: src/features/channel/components/channel_textarea/shared.ts
@@ -27086,6 +27233,11 @@ msgstr "Passkeys"
 #: src/features/auth/utils/PasskeyErrorMessages.ts
 msgid "Passkeys are not available on this device. On a computer, connect a security key and try again, or use another sign-in method."
 msgstr "Passkeys are not available on this device. On a computer, connect a security key and try again, or use another sign-in method."
+
+#. Short note next to the passkey settings on a self-hosted instance opened at an IP address such as 192.0.2.10 instead of a domain name such as chat.example.com. Browsers refuse passkeys there.
+#: src/features/i18n/utils/CommonMessageDescriptors.ts
+msgid "Passkeys need a domain name. Browsers don't allow them on a page opened at an IP address, like this one."
+msgstr "Passkeys need a domain name. Browsers don't allow them on a page opened at an IP address, like this one."
 
 #. Sudo (re-auth) modal body shown on unsigned macOS desktop bundles where passkeys cannot work. Direct the user to install the signed client.
 #: src/features/auth/components/modals/SudoVerificationModal.tsx
@@ -28985,6 +29137,12 @@ msgstr "Quiet"
 msgid "Quit"
 msgstr "Quit"
 
+#. Button in the desktop update window that closes the desktop app. Imperative verb.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgctxt "desktop-update-window"
+msgid "Quit"
+msgstr "Quit"
+
 #. macOS / tray menu item that fully quits the desktop app.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Quit {appName}"
@@ -29496,8 +29654,8 @@ msgid "Registration is currently closed."
 msgstr "Registration is currently closed."
 
 #: src/features/auth/flow/AuthRegisterFormCore.tsx
-msgid "Registration is currently closed. Use a registration link from an admin to create an account."
-msgstr "Registration is currently closed. Use a registration link from an admin to create an account."
+msgid "Registration is currently closed. Use an invite link from an admin to create an account."
+msgstr "Registration is currently closed. Use an invite link from an admin to create an account."
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Regular button"
@@ -29611,7 +29769,7 @@ msgstr "Remember window size and position"
 #. Button or menu action label in the channel and chat message reactions sheet. Keep it concise. Keep the tone plain and specific.
 #. Button that clears the default reaction or deletes a tag in forum settings.
 #. Button that removes a branding image in the setup wizard.
-#. Confirm button in the dialog that deletes the stored age range.
+#. Confirm button in the dialog that removes the mature content unlock from the Fluxer app.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the shared app saved message missing card. Keep the tone plain and specific.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -29664,11 +29822,6 @@ msgstr "Remove {userName} from the group?"
 msgid "Remove {userName} from your friends?"
 msgstr "Remove {userName} from your friends?"
 
-#. Button in the sensitive content settings that opens a confirmation to delete the stored age range.
-#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "Remove age range"
-msgstr "Remove age range"
-
 #. Confirm button label on the remove-all-reactions alert. Destructive.
 #: src/features/channel/components/MessageActionUtils.tsx
 msgid "Remove all"
@@ -29685,6 +29838,11 @@ msgstr "Remove all {emojiNameWithColons} reactions from this message?"
 #: src/features/channel/components/MessageActionUtils.tsx
 msgid "Remove all reactions"
 msgstr "Remove all reactions"
+
+#. Button in the sensitive content settings that opens a confirmation to remove the mature content unlock that came from the Fluxer app for iPhone, iPad or Android.
+#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
+msgid "Remove app unlock"
+msgstr "Remove app unlock"
 
 #. Button or menu action label in the channel attachment area. Keep it concise. Keep the tone plain and specific.
 #: src/features/channel/components/ChannelAttachmentArea.tsx
@@ -29860,6 +30018,11 @@ msgstr "Remove sticker"
 msgid "Remove tag {tag}"
 msgstr "Remove tag {tag}"
 
+#. Title of the confirmation shown before removing the mature content unlock that came from the Fluxer app for iPhone, iPad or Android.
+#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
+msgid "Remove the app unlock?"
+msgstr "Remove the app unlock?"
+
 #. Error under the "Quote on the wall" field when the quote has invisible characters, text direction controls or stacked accent marks.
 #: src/features/premium/components/operator_pass/OperatorPassWallQuoteField.tsx
 msgid "Remove the hidden or special characters from the quote."
@@ -29890,11 +30053,6 @@ msgstr "Remove user"
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "Remove when you first bought {premiumProductName} from your badge"
 msgstr "Remove when you first bought {premiumProductName} from your badge"
-
-#. Title of the confirmation shown before deleting the age range from an Apple or Google account.
-#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "Remove your age range?"
-msgstr "Remove your age range?"
 
 #. Status badge for the application to Explore, shown in the "Explore" tab in community settings. The community was removed from Explore.
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
@@ -30881,6 +31039,11 @@ msgstr "Restart now"
 msgid "Restart to update"
 msgstr "Restart to update"
 
+#. Status line in the desktop update window right before the desktop app restarts to apply an update.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Restarting to finish the update…"
+msgstr "Restarting to finish the update…"
+
 #: src/features/auth/components/pages/EmailRevertPage.tsx
 msgid "Restore account"
 msgstr "Restore account"
@@ -30907,6 +31070,11 @@ msgstr "Resumed invites"
 #: src/features/platform/components/loadable/LoadableComponent.tsx
 msgid "Retry"
 msgstr "Retry"
+
+#. Button in the desktop update window that tries the update again right away.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Retry now"
+msgstr "Retry now"
 
 #: src/features/auth/components/pages/ForgotPasswordPage.tsx
 msgid "Return to sign-in"
@@ -31082,6 +31250,11 @@ msgstr "Revoked ban for {0}"
 #: src/features/voice/components/media_player/components/AudioPlayer.tsx
 msgid "Rewind {defaultSeekAmount} seconds"
 msgstr "Rewind {defaultSeekAmount} seconds"
+
+#. Help on the setup token screen of an instance installed with rexctl, followed by a terminal command. rexctl is a name that must not be translated.
+#: src/features/app/components/setup/SetupTokenStep.tsx
+msgid "rexctl printed the token when it finished. Run this on your server to show it again."
+msgstr "rexctl printed the token when it finished. Run this on your server to show it again."
 
 #. US state name, shown next to the country name in the mature content gate.
 #: src/features/user/utils/UserGeo.ts
@@ -31286,6 +31459,21 @@ msgstr "Run {productName} automatically when your computer starts"
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
 msgid "Run at login"
 msgstr "Run at login"
+
+#. Help on the setup token screen of an instance in a container whose tool the app does not know, followed by a terminal command.
+#: src/features/app/components/setup/SetupTokenStep.tsx
+msgid "Run this in the Fluxer container to show the token."
+msgstr "Run this in the Fluxer container to show the token."
+
+#. Help on the setup token screen of an instance run with systemd, Docker or Podman, followed by a terminal command.
+#: src/features/app/components/setup/SetupTokenStep.tsx
+msgid "Run this on your server to show the token."
+msgstr "Run this on your server to show the token."
+
+#. Help on the setup token screen of an instance installed with the Helm chart, followed by a terminal command. kubectl is a name that must not be translated.
+#: src/features/app/components/setup/SetupTokenStep.tsx
+msgid "Run this where kubectl reaches your cluster to show the token."
+msgstr "Run this where kubectl reaches your cluster to show the token."
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/ToolsMenu.tsx
@@ -32445,11 +32633,6 @@ msgstr "Self-hosted mode override"
 msgid "Self-serve refunds are available within 3 days of payment, once every 30 days. Refunding a subscription cancels it. If you are a consumer in the EU, the EEA, the UK or Brazil, you can <0>withdraw</0> until your withdrawal period ends, even after {premiumProductName} starts. Please ask for a refund before you dispute a charge. A dispute about a wrong or unauthorized charge never leads to action against your account, and <1>our terms</1> list the only cases where a dispute can. {PAYMENT_PROVIDER_NAME} handles payment securely. We never see your full card number."
 msgstr "Self-serve refunds are available within 3 days of payment, once every 30 days. Refunding a subscription cancels it. If you are a consumer in the EU, the EEA, the UK or Brazil, you can <0>withdraw</0> until your withdrawal period ends, even after {premiumProductName} starts. Please ask for a refund before you dispute a charge. A dispute about a wrong or unauthorized charge never leads to action against your account, and <1>our terms</1> list the only cases where a dispute can. {PAYMENT_PROVIDER_NAME} handles payment securely. We never see your full card number."
 
-#. Sentence after the privacy sentence in the Operator Pass checkout dialog that names the company selling the pass. Fluxer Platform AB is the company name and 559537-3993 its Swedish organization number, keep both as is. Haninge is the Swedish municipality where the company is registered and stays as is. Translate registered office with the legal term your language uses for the registered seat of a company, and keep the Swedish word säte in parentheses. The address, phone number and email address are filled in and stay as is. Use the same word for seller as on a receipt.
-#: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
-msgid "Seller: Fluxer Platform AB, 559537-3993, registered office (säte) Haninge, Sweden, {OPERATOR_PASS_SELLER_ADDRESS}, {OPERATOR_PASS_SELLER_PHONE}, {SUPPORT_EMAIL}."
-msgstr "Seller: Fluxer Platform AB, 559537-3993, registered office (säte) Haninge, Sweden, {OPERATOR_PASS_SELLER_ADDRESS}, {OPERATOR_PASS_SELLER_PHONE}, {SUPPORT_EMAIL}."
-
 #. Button or menu action label in the share theme modal. Keep it concise.
 #. Send-message button label in the voice message composer modal.
 #: src/features/theme/components/modals/ShareThemeModal.tsx
@@ -32752,6 +32935,12 @@ msgstr "Serve the token file"
 #: src/features/devtools/components/NagbarControls.ts
 msgid "Service incident nagbar"
 msgstr "Service incident nagbar"
+
+#. macOS app menu submenu that lists system Services for the selected text. Use the standard macOS term.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgctxt "macos-app-menu"
+msgid "Services"
+msgstr "Services"
 
 #. Section heading in the voice connection status popout for current call/session debug stats.
 #: src/features/voice/components/voice_connection_status/shared.ts
@@ -33561,6 +33750,12 @@ msgstr "Show active now on the home screen to surface friends active in voice. Y
 #: src/features/messaging/components/popouts/inbox/OtherAccountsInboxSection.tsx
 msgid "Show activity on other accounts"
 msgstr "Show activity on other accounts"
+
+#. macOS app menu item that shows the windows of every hidden app again. Use the standard macOS term.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgctxt "macos-app-menu"
+msgid "Show all"
+msgstr "Show all"
 
 #. Tooltip for the +3 style button that opens the full list of badges.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -34480,6 +34675,12 @@ msgstr "Slate gray"
 msgctxt "keyboard-key-name"
 msgid "Sleep"
 msgstr "Sleep"
+
+#. Screen reader role description for one slide in the Operator Pass checkout slideshow. Screen readers announce it with the slide content. Use the usual accessibility term for one slide of a carousel, in lowercase where the language allows.
+#: src/features/premium/components/operator_pass/checkout/OperatorPassShowcase.tsx
+msgctxt "screen-reader-role"
+msgid "slide"
+msgstr "slide"
 
 #. Accessible label announcing the current slider value.
 #: src/features/ui/components/Slider.tsx
@@ -35402,6 +35603,16 @@ msgstr "Started displaying members with this role separately"
 msgid "Starting"
 msgstr "Starting"
 
+#. Status line in the desktop update window when the app opens without checking for updates because the update server cannot be reached.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Starting offline…"
+msgstr "Starting offline…"
+
+#. Status line in the desktop update window while the desktop app opens after checking for updates.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Starting…"
+msgstr "Starting…"
+
 #. SMTP encryption option that upgrades only when the mail server offers STARTTLS.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "STARTTLS when the server offers it"
@@ -35857,6 +36068,11 @@ msgstr "Stream video"
 #: src/features/ui/action_menu/items/voice_participant_menu_data/shared.ts
 msgid "Stream volume"
 msgstr "Stream volume"
+
+#. Category dropdown option in the "Explore" tab in community settings. Communities run by a streamer, video maker or artist for their audience.
+#: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
+msgid "Streamers, video makers and artists"
+msgstr "Streamers, video makers and artists"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/profile/VoiceActivityCard.tsx
@@ -36796,10 +37012,10 @@ msgstr "That doesn't look like a valid color. Try hex, rgb(), hsl(), or a CSS co
 msgid "That doesn't look like a valid URL."
 msgstr "That doesn't look like a valid URL."
 
-#. Instance selector error shown when the typed address cannot be an address at all. Example instance domain is interpolated.
+#. Instance selector error shown when the typed address cannot be an address at all. Example instance domain is interpolated. Keep the IP address as written.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
-msgid "That doesn't look like an instance address. Try a domain such as {exampleInstanceDomain}."
-msgstr "That doesn't look like an instance address. Try a domain such as {exampleInstanceDomain}."
+msgid "That doesn't look like an instance address. Try a domain such as {exampleInstanceDomain} or an IP address such as 192.168.1.20."
+msgstr "That doesn't look like an instance address. Try a domain such as {exampleInstanceDomain} or an IP address such as 192.168.1.20."
 
 #. Body of the accept-friend-request error modal when the request no longer exists.
 #: src/features/relationship/components/alerts/RelationshipErrorModalUtils.tsx
@@ -36970,11 +37186,6 @@ msgstr "The file was moved or deleted."
 #: src/features/messaging/components/alerts/FileSizeTooLargeModal.tsx
 msgid "The file you're trying to upload exceeds the maximum size limit of {maxSizeFormatted}."
 msgstr "The file you're trying to upload exceeds the maximum size limit of {maxSizeFormatted}."
-
-#. Helper text under "Age range from your Apple or Google account" in the sensitive content settings.
-#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "The Fluxer app for iPhone, iPad or Android sent us this age range. If it shows that you're 18 or older, you can see 18+ content in the UK and Brazil. It doesn't change your date of birth."
-msgstr "The Fluxer app for iPhone, iPad or Android sent us this age range. If it shows that you're 18 or older, you can see 18+ content in the UK and Brazil. It doesn't change your date of birth."
 
 #. Setup wizard body explaining the push relay.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
@@ -37153,7 +37364,7 @@ msgstr "The passkey prompt was cancelled, timed out or was blocked by your brows
 msgid "The passwords don't match."
 msgstr "The passwords don't match."
 
-#. Notice in the Operator Pass checkout dialog when the price changed before payment, usually because the early bird price ended. {price} is a price with currency.
+#. Notice in the Operator Pass checkout dialog when the price changed before payment, for example because checkout now uses another currency. {price} is a price with currency.
 #: src/features/premium/components/modals/OperatorPassCheckoutModal.tsx
 msgid "The price is now {price}."
 msgstr "The price is now {price}."
@@ -37188,6 +37399,11 @@ msgstr "The role granted {permissions}"
 msgctxt "screen-share"
 msgid "The screen share source stopped sending video, so your screen share was stopped."
 msgstr "The screen share source stopped sending video, so your screen share was stopped."
+
+#. Sentences after the privacy sentence in the Operator Pass checkout dialog that name the company selling the pass and how to reach it. Fluxer Platform AB is the company name and 559537-3993 its Swedish registration number, keep both as is. Haninge is the Swedish municipality where the company has its registered seat and stays as is. Translate registered seat with the legal term your language uses for the registered seat of a company. The address, phone number and email address are filled in and stay as is. Use the same word for seller as on a receipt.
+#: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
+msgid "The seller is Fluxer Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {OPERATOR_PASS_SELLER_PHONE} or email {SUPPORT_EMAIL}."
+msgstr "The seller is Fluxer Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {OPERATOR_PASS_SELLER_PHONE} or email {SUPPORT_EMAIL}."
 
 #. Setup wizard body explaining what the setup token is for.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -37687,8 +37903,8 @@ msgstr "This channel doesn't have any invite links yet. Create one to invite peo
 
 #. Warning in the follow announcement channel dialog when the followed channel has a content warning.
 #: src/features/channel/components/modals/ChannelFollowModal.tsx
-msgid "This channel has a content warning. Updates can only go to channels with a content warning or an age restriction."
-msgstr "This channel has a content warning. Updates can only go to channels with a content warning or an age restriction."
+msgid "This channel has a content warning. Updates can only go to mature channels or channels with a content warning."
+msgstr "This channel has a content warning. Updates can only go to mature channels or channels with a content warning."
 
 #. Error shown when enabling the camera is rejected because the channel already has the maximum number of users sharing video. {voiceChannelCameraUserLimit} is the configured cap.
 #: src/features/voice/engine/media_engine_facade/shared.ts
@@ -37909,16 +38125,6 @@ msgstr "This device or security key already has a passkey for your account."
 msgid "This doesn't look like a valid template response. Make sure you copied the entire JSON document."
 msgstr "This doesn't look like a valid template response. Make sure you copied the entire JSON document."
 
-#. Note under the early bird Operator Pass price, saying that this lower price applies to purchases made until the given day. It must never read as if a price already paid will change later. {date} is a date such as January 1, 2027.
-#: src/features/premium/components/operator_pass/checkout/OperatorPassPriceBlock.tsx
-msgid "This early bird price is for purchases until {date}."
-msgstr "This early bird price is for purchases until {date}."
-
-#. Note under the early bird Operator Pass price. The first sentence says this lower price applies to purchases made until the given day. The second says what one pass costs when bought after that day. It must never read as if a price already paid will change later or as a future charge. {date} is a date such as January 1, 2027, and {standardPrice} is the price of one pass with currency.
-#: src/features/premium/components/operator_pass/checkout/OperatorPassPriceBlock.tsx
-msgid "This early bird price is for purchases until {date}. After that, a pass costs {standardPrice}."
-msgstr "This early bird price is for purchases until {date}. After that, a pass costs {standardPrice}."
-
 #. Generic per-file error text shown when preparing an emoji upload fails.
 #: src/features/guild/components/modals/guild_tabs/GuildEmojiTab.tsx
 msgid "This emoji could not be prepared. Try another file or try again in a moment."
@@ -38055,6 +38261,11 @@ msgstr "This image was not saved. Press \"Continue\" to try again."
 msgid "This install is managed by your system. Update {productName} from your software center or package manager."
 msgstr "This install is managed by your system. Update {productName} from your software center or package manager."
 
+#. Status line in the desktop update window when the installed desktop app is missing files it needs to start. {appName} is the desktop app name (typically Fluxer).
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "This installation is incomplete. Reinstall {appName}"
+msgstr "This installation is incomplete. Reinstall {appName}"
+
 #. Setup wizard explanation of why the sign-in method is fixed: accounts already exist.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "This instance already has accounts, so how people sign in can't change anymore. To use a different sign-in method, start again with an empty database."
@@ -38133,10 +38344,10 @@ msgstr "This is a custom emoji from a community."
 msgid "This is a custom sticker from a community."
 msgstr "This is a custom sticker from a community."
 
-#. Warning in the follow announcement channel dialog when the followed channel is age-restricted.
+#. Warning in the follow announcement channel dialog when the followed channel is a mature channel.
 #: src/features/channel/components/modals/ChannelFollowModal.tsx
-msgid "This is an age-restricted channel. Updates can only go to age-restricted channels."
-msgstr "This is an age-restricted channel. Updates can only go to age-restricted channels."
+msgid "This is a mature channel. Updates can only go to mature channels."
+msgstr "This is a mature channel. Updates can only go to mature channels."
 
 #. Error message in the inputs tab.
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
@@ -38310,10 +38521,10 @@ msgstr "This member is no longer in the community. Refresh and try again."
 msgid "This member isn't connected to voice anymore."
 msgstr "This member isn't connected to voice anymore."
 
-#. Forward dialog error shown when the forwarded message contains age-restricted media and the target channel is not age-restricted.
+#. Forward dialog error shown when the forwarded message contains media that is only allowed in mature channels and the target channel is not a mature channel.
 #: src/features/app/components/dialogs/shared/UseForwardDestinations.ts
-msgid "This message can only be forwarded to age-restricted channels"
-msgstr "This message can only be forwarded to age-restricted channels"
+msgid "This message can only be forwarded to mature channels"
+msgstr "This message can only be forwarded to mature channels"
 
 #. Toast shown when someone tries to publish an announcement message that was already published.
 #: src/features/messaging/commands/MessageCommands.tsx
@@ -38682,11 +38893,6 @@ msgstr "This will permanently delete every message you have ever sent in this co
 msgid "This will permanently delete every message you have ever sent in this thread. This cannot be undone."
 msgstr "This will permanently delete every message you have ever sent in this thread. This cannot be undone."
 
-#. Security warning explaining that selected OAuth application authorizations will be revoked.
-#: src/features/user/components/modals/tabs/AuthorizedAppsTab.tsx
-msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
-msgstr "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
-
 #. Security warning explaining that selected saved login sessions will be signed out.
 #: src/features/auth/components/modals/DeviceRevokeModal.tsx
 msgid "This will sign out the selected {sessionCount, plural, one {device} other {devices}} from your account. You will need to sign in again on each device."
@@ -38923,8 +39129,8 @@ msgstr "To create a webhook, open <0>{channelWebhooksSettingsPath}</0>. You can 
 
 #. Last setup wizard screen when only invited people can sign up.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
-msgid "To let people in, make a registration link in the admin panel."
-msgstr "To let people in, make a registration link in the admin panel."
+msgid "To let people in, make an invite link in the admin panel."
+msgstr "To let people in, make an invite link in the admin panel."
 
 #. Description of the account settings row for single sign-on in the desktop app, which cannot connect it. providerName is the provider name typed by the admin.
 #: src/features/user/components/modals/tabs/account_security_tab/SsoConnectRow.tsx
@@ -40632,11 +40838,6 @@ msgstr "Up to 720p at 30 FPS"
 msgid "Update {appName} from your software center."
 msgstr "Update {appName} from your software center."
 
-#. Tray menu item shown only while a desktop update is waiting. Clicking it installs the update. {appName} is the desktop app name (typically Fluxer).
-#: src/features/platform/utils/DesktopLocaleBridge.ts
-msgid "Update {appName} now"
-msgstr "Update {appName} now"
-
 #. Native desktop dialog body under the headline announcing a new version, shown on a Linux install managed by a package manager such as a deb, rpm or AUR package. {appName} is the desktop app name (typically Fluxer).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Update {appName} with your package manager, or download the new version."
@@ -40662,6 +40863,11 @@ msgstr "Update app"
 msgid "Update available"
 msgstr "Update available"
 
+#. Status line in the desktop update window when an update attempt failed. {seconds} counts down each second. Use the short unit for seconds so the text reads well for any number, because plural forms are not available here.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Update failed. Retrying in {seconds} sec…"
+msgstr "Update failed. Retrying in {seconds} sec…"
+
 #: src/features/user/components/modals/CustomStatusModal.tsx
 msgid "Update my status"
 msgstr "Update my status"
@@ -40677,6 +40883,11 @@ msgstr "Update now"
 #: src/features/auth/passkey_migration/PasskeyUpdateModal.tsx
 msgid "Update passkey"
 msgstr "Update passkey"
+
+#. Status line in the desktop update window when the app cannot open until a required update installs. A Retry now button is shown below.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Update required to continue"
+msgstr "Update required to continue"
 
 #. Short label in the settings dialog mobile settings view.
 #: src/features/app/components/dialogs/components/MobileSettingsView.tsx
@@ -40727,6 +40938,11 @@ msgstr "Updates are on their way!"
 #: src/features/webhook/components/FollowedChannelListItem.tsx
 msgid "Updates from this channel will stop arriving here. Messages already delivered stay. You can follow it again from the announcement channel."
 msgstr "Updates from this channel will stop arriving here. Messages already delivered stay. You can follow it again from the announcement channel."
+
+#. Status line in the desktop update window while a new version of the desktop app downloads. {appName} is the desktop app name (typically Fluxer).
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Updating {appName}…"
+msgstr "Updating {appName}…"
 
 #. Short label in the channel and chat gif picker grid item. Keep it concise.
 #: src/features/channel/components/pickers/gif/GifPickerGridItem.tsx
@@ -41743,6 +41959,11 @@ msgstr "Verify identity form"
 msgid "Verify it's you"
 msgstr "Verify it's you"
 
+#. Status line in the desktop update window while downloaded update files are checked.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Verifying files…"
+msgstr "Verifying files…"
+
 #: src/features/auth/components/pages/ResetPasswordPage.tsx
 msgid "Verifying your reset link…"
 msgstr "Verifying your reset link…"
@@ -42453,6 +42674,11 @@ msgstr "Waiting for approval"
 msgid "Waiting for connection..."
 msgstr "Waiting for connection..."
 
+#. Status line in the desktop update window on macOS while the system asks the user to allow access to the local network.
+#: src/features/platform/utils/DesktopLocaleBridge.ts
+msgid "Waiting for local network permission…"
+msgstr "Waiting for local network permission…"
+
 #: src/features/auth/components/modals/SudoVerificationModal.tsx
 msgid "Waiting for passkey…"
 msgstr "Waiting for passkey…"
@@ -42659,20 +42885,20 @@ msgstr "We couldn't read that CSS file."
 msgid "We couldn't read this theme. It may be corrupted or invalid."
 msgstr "We couldn't read this theme. It may be corrupted or invalid."
 
-#. Error shown when deleting the stored age range fails.
+#. Error shown when removing the mature content unlock from the Fluxer app fails.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "We couldn't remove your age range. Please try again."
-msgstr "We couldn't remove your age range. Please try again."
+msgid "We couldn't remove the app unlock. Please try again."
+msgstr "We couldn't remove the app unlock. Please try again."
 
 #. Error message after saving a theme failed in Settings > Themes or the quick CSS editor window.
 #: src/features/theme_settings/utils/ThemeSettingsErrorModal.ts
 msgid "We couldn't save that theme."
 msgstr "We couldn't save that theme."
 
-#. Body of the confirmation shown before deleting the age range. App Attest is an Apple product name and stays in English.
+#. Body of the confirmation shown before removing the mature content unlock from the Fluxer app for iPhone, iPad or Android. App Attest is an Apple product name and stays in English.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "We delete the age range, the time we got it and the App Attest keys for your Apple devices. In the UK and Brazil, you can't see 18+ content until the app sends an age range again. The app may send it again later if your Apple or Google account still shares it with Fluxer."
-msgstr "We delete the age range, the time we got it and the App Attest keys for your Apple devices. In the UK and Brazil, you can't see 18+ content until the app sends an age range again. The app may send it again later if your Apple or Google account still shares it with Fluxer."
+msgid "We delete what your Apple or Google account shared, the time we got it and the App Attest keys for your Apple devices. If this is how you unlocked mature content, 18+ content in the UK and Brazil stays locked until you unlock it again in the app. The app may unlock it again later if your Apple or Google account still shares this with Fluxer."
+msgstr "We delete what your Apple or Google account shared, the time we got it and the App Attest keys for your Apple devices. If this is how you unlocked mature content, 18+ content in the UK and Brazil stays locked until you unlock it again in the app. The app may unlock it again later if your Apple or Google account still shares this with Fluxer."
 
 #. Modal body for existing-subscription block. Directs the user to the billing portal and addresses the just-paid race case. Keep plain and reassuring.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
@@ -44371,6 +44597,11 @@ msgstr "You sign in with this username. Pick one you will remember."
 msgid "You signed in to a different account. Sign in with the account you're using here."
 msgstr "You signed in to a different account. Sign in with the account you're using here."
 
+#. Helper text under "Mature content unlocked in the Fluxer app" in the sensitive content settings.
+#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
+msgid "You unlocked mature content in the Fluxer app for iPhone, iPad or Android, where your Apple or Google account confirmed that you're an adult. This lets you see 18+ content in the UK and Brazil. It doesn't change your date of birth."
+msgstr "You unlocked mature content in the Fluxer app for iPhone, iPad or Android, where your Apple or Google account confirmed that you're an adult. This lets you see 18+ content in the UK and Brazil. It doesn't change your date of birth."
+
 #. Voice chat status tooltip for the current user. A moderator deafened them so they cannot hear voice chat.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "You were deafened by moderators"
@@ -45188,6 +45419,11 @@ msgstr "Your passes"
 #: src/features/user/components/settings_utils/search_index/OperatorPassIndex.ts
 msgid "Your passes, your certificate and your spot on the Operators' wall"
 msgstr "Your passes, your certificate and your spot on the Operators' wall"
+
+#. Error shown when a passkey or security key prompt fails for a reason Fluxer has no specific message for. {detail} is a technical error code such as UnknownError or com.apple.AuthenticationServices.AuthorizationError 1004. Keep {detail} unchanged.
+#: src/features/auth/utils/PasskeyErrorMessages.ts
+msgid "Your passkey or security key couldn't finish the request. Try again, and if it keeps failing, contact support with this error: {detail}"
+msgstr "Your passkey or security key couldn't finish the request. Try again, and if it keeps failing, contact support with this error: {detail}"
 
 #. Recovery kit modal description shown after someone recovers their account with a recovery key.
 #: src/features/auth/components/modals/RecoveryKitModal.tsx

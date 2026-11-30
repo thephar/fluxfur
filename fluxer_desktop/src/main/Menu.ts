@@ -5,7 +5,12 @@ import {canCheckForUpdatesFromShell, checkForUpdatesFromShell} from '@electron/m
 import {onLocaleChange, t} from '@electron/main/MainI18n';
 import {openExternalDeduped} from '@electron/main/OpenExternal';
 import {buildTroubleshootingMenuItems} from '@electron/main/Troubleshooting';
-import {getMainWindow, reloadWindowAfterBootStateFlush, toggleWindowDevTools} from '@electron/main/Window';
+import {
+	closeWindowFromUser,
+	getMainWindow,
+	reloadWindowAfterBootStateFlush,
+	toggleWindowDevTools,
+} from '@electron/main/Window';
 import {type BaseWindow, BrowserWindow, Menu, type MenuItem, type MenuItemConstructorOptions} from 'electron';
 
 const MACOS_HELP_MENU_TITLE_AUTODETECT_OPT_OUT = '\u200C';
@@ -44,14 +49,14 @@ function buildTemplate(): Array<MenuItemConstructorOptions> {
 					},
 				},
 				{type: 'separator'},
-				{role: 'services'},
+				{role: 'services', label: t('desktop.appMenu.services')},
 				{type: 'separator'},
 				{
 					role: 'hide',
 					label: t('desktop.appMenu.hide', {appName}),
 				},
-				{role: 'hideOthers'},
-				{role: 'unhide'},
+				{role: 'hideOthers', label: t('desktop.appMenu.hideOthers')},
+				{role: 'unhide', label: t('desktop.appMenu.showAll')},
 				{type: 'separator'},
 				{
 					role: 'quit',
@@ -63,7 +68,7 @@ function buildTemplate(): Array<MenuItemConstructorOptions> {
 	template.push({
 		label: t('desktop.appMenu.file'),
 		submenu: isMac
-			? [{role: 'close'}]
+			? [{role: 'close', label: t('desktop.appMenu.close')}]
 			: [
 					{
 						label: t('desktop.appMenu.preferencesPlain'),
@@ -195,6 +200,7 @@ function buildTemplate(): Array<MenuItemConstructorOptions> {
 	});
 	template.push({
 		label: t('desktop.appMenu.window'),
+		...(isMac ? {role: 'window' as const} : {}),
 		submenu: [
 			isMac
 				? {role: 'minimize', label: t('desktop.appMenu.minimize')}
@@ -209,19 +215,18 @@ function buildTemplate(): Array<MenuItemConstructorOptions> {
 					},
 			{role: 'zoom', label: t('desktop.appMenu.zoomWindow')},
 			...(isMac
-				? [
-						{type: 'separator' as const},
-						{role: 'front' as const},
-						{type: 'separator' as const},
-						{role: 'window' as const},
-					]
+				? [{type: 'separator' as const}, {role: 'front' as const, label: t('desktop.appMenu.bringAllToFront')}]
 				: [
 						{
 							label: t('desktop.appMenu.close'),
 							click: (_menuItem: MenuItem, browserWindow: BaseWindow | undefined) => {
 								const targetWindow = browserWindow ?? getMainWindow();
 								if (targetWindow && !targetWindow.isDestroyed()) {
-									targetWindow.close();
+									if (targetWindow instanceof BrowserWindow) {
+										closeWindowFromUser(targetWindow);
+									} else {
+										targetWindow.close();
+									}
 								}
 							},
 						},

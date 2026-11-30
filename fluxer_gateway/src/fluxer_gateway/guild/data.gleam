@@ -83,16 +83,6 @@ pub fn set_channel_field(
   )
 }
 
-pub fn channel_field(
-  data: GuildData,
-  target: ChannelId,
-  key: String,
-) -> Option(RawJson) {
-  dict.get(data.channel_patches, id.channel_id_to_int(target))
-  |> result.try(dict.get(_, key))
-  |> option.from_result
-}
-
 pub fn drop_channel_patches(data: GuildData, target: ChannelId) -> GuildData {
   GuildData(
     ..data,
@@ -136,6 +126,10 @@ pub fn decoded_property(
 
 pub fn updates_enabled(data: GuildData) -> Bool {
   !operation_disabled(data, disabled_member_list_updates)
+}
+
+pub fn diff_ops_enabled(data: GuildData) -> Bool {
+  core_guild.has_feature(data.facts, "MEMBER_LIST_DIFF_OPS")
 }
 
 pub fn operation_disabled(data: GuildData, bit: Int) -> Bool {

@@ -62,6 +62,7 @@ import gleam/option.{type Option, None, Some}
 import gleam/otp/actor
 import gleam/result
 import gleam/set
+import logging
 
 fn init_timeout_ms() -> Int {
   durations.session().server_init_timeout_ms
@@ -187,6 +188,25 @@ fn init(start: Start) -> actor.Initialised(State, Message, SessionRef) {
       presence_replies:,
     )
   let #(state, adopted) = arrive(state, seed.moved)
+  let state = case seed.transferred, state.ready, state.arrival {
+    True, None, Settled -> {
+      logging.log(
+        logging.Warning,
+        "session_moved_without_state: session_id="
+          <> session.session_id_to_string(seed.id),
+      )
+      process.send(inbox, Terminate(session.TerminatedByManager))
+      state
+    }
+    True, None, _ ->
+      list.fold(seed.guilds, state, fn(acc, guild) {
+        case list.contains(adopted, guild) {
+          True -> acc
+          False -> readiness.mark_unavailable(acc, guild, False)
+        }
+      })
+    _, _, _ -> state
+  }
   leases.open(process.self(), state.user_id)
   case seed.transferred {
     True -> voice.session_rehydrated(state)
@@ -559,6 +579,8 @@ fn on_inbox(state: State, inbox: SessionInbox) -> Step {
       ))
     GuildDown(guild, retry_after_ms) ->
       Go(guilds.guild_down(state, guild, retry_after_ms))
+    session.GuildLost(guild, retry_after_ms) ->
+      Go(guilds.guild_lost(state, guild, retry_after_ms))
     session.GuildRebound(..) | session.PresenceRebound(..) -> Go(state)
     Terminate(_) -> stop(state)
   }
@@ -820,6 +842,7 @@ fn replay_after_attach(state: State, seq: Int, timing: Timing) -> State {
       })
     False -> st.send_frames(state, frames)
   }
+  guilds.resync_member_lists(state)
   state
 }
 
@@ -836,7 +859,7 @@ fn resumed_payload(
           #(
             "_timings_gw",
             timing
-              |> timings.record("replay_missed_events", replay_started_us, None)
+              |> timings.record("replay_missed_events", replay_started_us)
               |> timings.finish,
           ),
         ]),
@@ -1004,6 +1027,7 @@ fn reattach(state: State, socket: SocketRef, seq: Int) -> State {
           |> list.sized_chunk(max_inline_replay)
           |> list.each(st.send_frames(state, _))
           process.send(socket.outbox, session.Reattached(state.id))
+          guilds.resync_member_lists(state)
         }
       }
       state
