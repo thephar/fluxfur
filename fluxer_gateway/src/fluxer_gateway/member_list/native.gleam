@@ -20,6 +20,7 @@ pub type MlConfig {
     payload_budget_bytes: Int,
     seed: Int,
     keyframe_every: Int,
+    counts_wait_flushes: Int,
   )
 }
 
@@ -112,6 +113,7 @@ pub type MlStep {
 
 pub type MlQuery {
   SessionRanges(session: BitArray)
+  Showing(user: Int)
   ChannelCounts(channels: List(Int))
   PageIds(offset: Int, limit: Int)
   Subscriptions
@@ -129,6 +131,7 @@ pub type MlSubscription {
 
 pub type MlReply {
   RangesReply(found: Option(#(Int, List(#(Int, Int)))))
+  ShowingReply(found: Option(List(Int)))
   CountsReply(counts: List(#(Int, Int, Int)))
   IdsReply(ids: PackedIds)
   SubscriptionsReply(subscriptions: List(MlSubscription))

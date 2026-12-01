@@ -13,11 +13,14 @@ import fluxer_gateway/core/voice_state.{type VoiceState}
 import fluxer_gateway/guild/data.{type GuildData}
 import fluxer_gateway/guild/sessions as table
 import fluxer_gateway/guild/sessions/entry.{type Entry}
+import fluxer_gateway/guild/sessions/viewable
 import fluxer_gateway/guild/state.{type GuildState} as guild_state
 import fluxer_gateway/guild/threads as guild_threads
 import fluxer_gateway/perms
 import fluxer_gateway/voice/guild_handler
+import fluxer_gateway/voice/large_guild
 import gleam/dict.{type Dict}
+import gleam/dynamic.{type Dynamic}
 import gleam/json
 import gleam/list
 import gleam/option.{type Option, None, Some}
@@ -141,16 +144,70 @@ fn visible_voice(
 }
 
 pub fn baseline(state: GuildState, user: UserId) -> Dict(Int, Int) {
-  let view =
-    perms.viewable(guild_state.perms_reader(state), user)
-    |> result.map(fn(channels) {
-      set.from_list(list.map(channels, id.channel_id_to_int))
-    })
-    |> result.unwrap(set.new())
-  dict.filter(last_messages(guild_state.guild_data(state)), fn(channel_int, _) {
-    set.contains(view, channel_int)
-  })
+  let view = viewable.of(state, user)
+  let guild_data = guild_state.guild_data(state)
+  let cached = case baseline_cache() {
+    Ok(found) if found.channels == guild_data.channels -> found
+    _ ->
+      Baselines(
+        channels: guild_data.channels,
+        messages: last_messages(guild_data),
+        views: dict.new(),
+      )
+  }
+  case dict.get(cached.views, view.key) {
+    Ok(found) -> found
+    Error(Nil) -> {
+      let found =
+        dict.filter(cached.messages, fn(channel_int, _) {
+          set.contains(view.set, channel_int)
+        })
+      let views = case dict.size(cached.views) >= max_baselines {
+        True -> dict.new()
+        False -> cached.views
+      }
+      pd_put(
+        FluxerGatewayPassiveBaselines,
+        Baselines(..cached, views: dict.insert(views, view.key, found)),
+      )
+      found
+    }
+  }
 }
+
+type Baselines {
+  Baselines(
+    channels: List(channel.Channel),
+    messages: Dict(Int, Int),
+    views: Dict(BitArray, Dict(Int, Int)),
+  )
+}
+
+type BaselineKey {
+  FluxerGatewayPassiveBaselines
+}
+
+const max_baselines = 256
+
+fn baseline_cache() -> Result(Baselines, Nil) {
+  let found = pd_get(FluxerGatewayPassiveBaselines)
+  case is_tuple(found) {
+    True -> Ok(to_baselines(found))
+    False -> Error(Nil)
+  }
+}
+
+@external(erlang, "erlang", "get")
+fn pd_get(key: BaselineKey) -> Dynamic
+
+@external(erlang, "erlang", "put")
+fn pd_put(key: BaselineKey, value: Baselines) -> Dynamic
+
+@external(erlang, "erlang", "is_tuple")
+fn is_tuple(value: Dynamic) -> Bool
+
+@external(erlang, "gleam_stdlib", "identity")
+fn to_baselines(value: Dynamic) -> Baselines
 
 pub fn last_messages(guild_data: GuildData) -> Dict(Int, Int) {
   list.fold(guild_data.channels, dict.new(), fn(acc, row) {
@@ -260,6 +317,13 @@ fn voice_updates(
   previous: Dict(VoiceKey, VoiceState),
 ) -> List(json.Json) {
   let voice = guild_state.voice(state)
+  let large =
+    large_guild.applies(core_guild.member_count(guild_state.facts(state)))
+  let known = case large {
+    True ->
+      dict.keys(previous) |> list.map(voice_key.connection) |> set.from_list
+    False -> set.new()
+  }
   let updated =
     dict.to_list(current)
     |> list.filter(fn(pair) {
@@ -268,7 +332,12 @@ fn voice_updates(
         Error(Nil) -> True
       }
     })
-    |> list.map(fn(pair) { guild_handler.voice_state_json(voice, pair.1) })
+    |> list.map(fn(pair) {
+      case set.contains(known, voice_key.connection(pair.0)) {
+        True -> guild_handler.voice_state_json_without_member(voice, pair.1)
+        False -> guild_handler.voice_state_json(voice, pair.1)
+      }
+    })
   let held =
     dict.keys(current) |> list.map(voice_key.connection) |> set.from_list
   let removed =
@@ -278,10 +347,11 @@ fn voice_updates(
       && !set.contains(held, voice_key.connection(pair.0))
     })
     |> list.map(fn(pair) {
-      guild_handler.voice_state_json(
-        voice,
-        voice_state.set_channel(pair.1, None),
-      )
+      let gone = voice_state.set_channel(pair.1, None)
+      case large {
+        True -> guild_handler.voice_state_json_without_member(voice, gone)
+        False -> guild_handler.voice_state_json(voice, gone)
+      }
     })
   list.append(updated, removed)
 }

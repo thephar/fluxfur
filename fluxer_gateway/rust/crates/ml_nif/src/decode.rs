@@ -24,6 +24,7 @@ pub const MAX_ENCODED: usize = 1 << 22;
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Query {
     SessionRanges(SessionKey),
+    Showing(UserId),
     ChannelCounts(Vec<ChannelId>),
     PageIds { offset: u32, limit: u32 },
     Subscriptions,
@@ -381,7 +382,7 @@ pub fn events(term: Term<'_>) -> Decoded<Vec<Event<Subscriber>>> {
 
 pub fn config(term: Term<'_>) -> Decoded<Config> {
     let p = "config";
-    let f = tagged(term, &[atoms::ml_config(), atoms::config()], 8, p)?;
+    let f = tagged(term, &[atoms::ml_config(), atoms::config()], 9, p)?;
     let config = Config {
         offline_threshold: small(at(&f, 1, p)?, "config.offline_threshold")?,
         offline_drop: small(at(&f, 2, p)?, "config.offline_drop")?,
@@ -390,6 +391,7 @@ pub fn config(term: Term<'_>) -> Decoded<Config> {
         payload_budget_bytes: int(at(&f, 5, p)?, "config.payload_budget_bytes")?,
         seed: int(at(&f, 6, p)?, "config.seed")?,
         keyframe_every: small(at(&f, 7, p)?, "config.keyframe_every")?,
+        counts_wait_flushes: small(at(&f, 8, p)?, "config.counts_wait_flushes")?,
     };
     if config.work_budget_units == 0 {
         return fail("config.work_budget_units", "must be positive");
@@ -496,6 +498,11 @@ pub fn query(term: Term<'_>) -> Decoded<Query> {
             at(&f, 1, p)?,
             "query.session_ranges.session",
         )?));
+    }
+    if tag == atoms::showing() {
+        let p = "query.showing";
+        let f = tagged(term, &[tag], 2, p)?;
+        return Ok(Query::Showing(user(at(&f, 1, p)?, "query.showing.user")?));
     }
     if tag == atoms::channel_counts() {
         let p = "query.channel_counts";
