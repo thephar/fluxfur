@@ -112,10 +112,6 @@ export class UserRepository {
 		return this.accountRepo.compareAndClearSuspension(user, flags);
 	}
 
-	async moveLegacyBadgeHideBits(userId: UserID, options: {mergeIntoHiddenList: boolean}): Promise<User | null> {
-		return this.accountRepo.moveLegacyBadgeHideBits(userId, options);
-	}
-
 	async updateFlags(userId: UserID, mutate: (flags: bigint) => bigint): Promise<User | null> {
 		return this.accountRepo.updateFlags(userId, mutate);
 	}
@@ -134,10 +130,6 @@ export class UserRepository {
 
 	async completeDeletion(user: User): Promise<void> {
 		return this.accountRepo.completeDeletion(user);
-	}
-
-	async scrubDeletedUser(user: User): Promise<boolean> {
-		return this.accountRepo.scrubDeletedUser(user);
 	}
 
 	async findUnique(userId: UserID): Promise<User | null> {
@@ -211,10 +203,6 @@ export class UserRepository {
 	}> {
 		const result = await this.accountRepo.getActivityTracking(userId);
 		return result ?? {last_active_at: null, last_active_ip: null};
-	}
-
-	async indexUserAcls(user: User): Promise<void> {
-		return this.accountRepo.indexUserAcls(user);
 	}
 
 	async deleteUserSecondaryIndices(userId: UserID): Promise<void> {
@@ -362,8 +350,8 @@ export class UserRepository {
 		return this.ipAuthorizationRepository.checkIpAuthorized(userId, ip);
 	}
 
-	async createAuthorizedIp(userId: UserID, ip: string): Promise<void> {
-		return this.ipAuthorizationRepository.createAuthorizedIp(userId, ip);
+	async createAuthorizedIp(user: Pick<User, 'id' | 'authenticatorTypes'>, ip: string): Promise<void> {
+		return this.ipAuthorizationRepository.createAuthorizedIp(user, ip);
 	}
 
 	async createIpAuthorizationToken(userId: UserID, token: string, email: string): Promise<void> {
@@ -377,12 +365,8 @@ export class UserRepository {
 		return this.ipAuthorizationRepository.authorizeIpByToken(token);
 	}
 
-	async getAuthorizedIps(userId: UserID): Promise<
-		Array<{
-			ip: string;
-		}>
-	> {
-		return this.ipAuthorizationRepository.getAuthorizedIps(userId);
+	async listAuthorizedNetworks(userId: UserID): Promise<Array<{lastUsedAt: Date}>> {
+		return this.ipAuthorizationRepository.listAuthorizedNetworks(userId);
 	}
 
 	async deleteAllAuthorizedIps(userId: UserID): Promise<void> {

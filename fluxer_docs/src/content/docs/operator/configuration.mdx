@@ -94,7 +94,7 @@ secrets:
 
 With `docker run`, add `-v ./smtp-password.txt:/run/secrets/smtp-password:ro` to the line, which mounts the file at the same path.
 
-The file has to be readable by the account Fluxer runs as, which is user ID 65532 in the container. Docker keeps the file's owner and mode, so give that account the file.
+The file has to be readable by the account Fluxer runs as, which is user ID 65532 in the container unless you [run as another user](/operator/docker/#run-as-another-user). Docker keeps the file's owner and mode, so give that account the file.
 
 ```sh
 sudo chown 65532 smtp-password.txt && sudo chmod 400 smtp-password.txt
@@ -131,7 +131,7 @@ To keep only the uploads somewhere else, put them in an S3-compatible store with
 <Tabs syncKey="runtime">
 <TabItem label="Docker">
 
-Create the folder and give it to the user Fluxer runs as, which is user ID 65532 in the container.
+Create the folder and give it to the user Fluxer runs as, which is user ID 65532 in the container unless you [run as another user](/operator/docker/#run-as-another-user).
 
 ```sh
 sudo mkdir -p /mnt/disk/fluxer && sudo chown 65532:65532 /mnt/disk/fluxer && sudo chmod 700 /mnt/disk/fluxer
@@ -245,8 +245,20 @@ rexctl checks that the network exists and that the address is in its subnet and 
 
 With `network.attach` set, rexctl publishes no ports on this machine. Fluxer listens on the container's own address with its HTTP, HTTPS and voice ports, and behind a proxy on the port in `edge.bind`. To keep the ports published on this machine as well, set `network.keep_default=true`, and the container stays on the engine's default network next to yours. `rexctl config unset network.attach network.address` puts the container back on the default network.
 
+Other containers on that network connect to Fluxer with the container's name as the host. To add more host names, set `network.aliases`, such as `rexctl config set network.aliases=edge` for a proxy that sends requests to `edge:8080`.
+
 </TabItem>
 </Tabs>
+
+## Run your own image
+
+With rexctl, an instance in one container can run an image with your own change. [Build it from the release you run](/operator/build-from-source/#build-a-change-on-top-of-a-release) and tag it with that version, such as `localhost/fluxer:{{FLUXER_VERSION}}`. Then give rexctl the name without the tag.
+
+```sh
+rexctl config set image.repository=localhost/fluxer
+```
+
+rexctl adds the release version as the tag, and upgrades stop until you build the new release the same way. `rexctl config set image.repository=` goes back to the stock image.
 
 ## Passwords and keys Fluxer makes
 

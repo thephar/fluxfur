@@ -239,6 +239,11 @@ export const VOICE_CHANNEL_DESCRIPTOR = msg({
 	message: 'Voice channel',
 	comment: 'Generic label for a voice channel type.',
 });
+export const STAGE_CHANNEL_DESCRIPTOR = msg({
+	message: 'Stage channel',
+	comment:
+		'Generic label for a stage channel type. A stage channel is a voice channel where a few speakers talk and everyone else listens.',
+});
 export const TEXT_CHANNEL_DESCRIPTOR = msg({
 	message: 'Text channel',
 	comment: 'Generic label for a text channel type.',
@@ -358,6 +363,11 @@ export const NOTIFICATION_LEVEL_NOTHING_DESCRIPTOR = msg({
 	message: 'Nothing',
 	comment:
 		'Notification level option. Suppresses all pushes for the channel or community. Paired with "All messages" and "Only mentions".',
+});
+export const HIDDEN_SPOILER_DESCRIPTOR = msg({
+	message: 'spoiler',
+	comment:
+		'Word read aloud by screen readers and text to speech in place of hidden spoiler text. Lowercase because it appears inside a longer sentence.',
 });
 export const VIEW_PROFILE_DESCRIPTOR = msg({
 	message: 'View profile',

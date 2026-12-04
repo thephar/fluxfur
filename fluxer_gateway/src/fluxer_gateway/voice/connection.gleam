@@ -50,11 +50,16 @@ pub fn update(step: Step, ctx: Ctx, update: Update) -> Step {
           guild_state.send_error(step, session, error.VoiceMemberNotFound)
         Some(_), None ->
           guild_state.send_error(step, session, error.VoiceChannelNotFound)
-        Some(value), Some(channel) ->
-          case update.connection_id {
-            None -> join(step, ctx, update, value, channel_id, channel)
-            Some(conn) ->
-              existing(step, ctx, update, value, channel_id, channel, conn)
+        Some(value), Some(found) ->
+          case
+            channel.is_voice_like(channel.kind(found)),
+            update.connection_id
+          {
+            False, _ ->
+              guild_state.send_error(step, session, error.VoiceChannelNotVoice)
+            True, None -> join(step, ctx, update, value, channel_id, found)
+            True, Some(conn) ->
+              existing(step, ctx, update, value, channel_id, found, conn)
           }
       }
   }
@@ -112,6 +117,10 @@ fn reject(step: Step, session: Option(String), reason: GatewayError) -> Step {
 
 pub fn remove_one(step: Step, ctx: Ctx, key: VoiceKey, old: Entry) -> Step {
   guild_state.spawn_force_disconnect(step.state.guild, old)
+  release_one(step, ctx, key, old)
+}
+
+pub fn release_one(step: Step, ctx: Ctx, key: VoiceKey, old: Entry) -> Step {
   let removed = [#(key, old)]
   step
   |> lifecycle.remove_states(removed)
@@ -234,7 +243,9 @@ fn e2ee_check(
   update: Update,
   channel: ChannelId,
 ) -> Result(Nil, GatewayError) {
-  case e2ee.enabled_for_guild(ctx.facts) {
+  case
+    e2ee.enabled_for_guild(ctx.facts) && !guild_state.is_stage(ctx, channel)
+  {
     False -> Ok(Nil)
     True ->
       e2ee.check_join(
@@ -443,13 +454,27 @@ fn join_checks(
     False,
   ))
   use Nil <- result.try(e2ee_check(step, ctx, update, channel_id))
-  use Nil <- result.try(permissions.check_camera(
-    step.state,
-    user,
-    channel_id,
-    update.flags.self_video,
-  ))
+  use Nil <- result.try(camera_check(step, ctx, user, channel_id, update))
   keys
+}
+
+fn camera_check(
+  step: Step,
+  ctx: Ctx,
+  user: UserId,
+  channel: ChannelId,
+  update: Update,
+) -> Result(Nil, GatewayError) {
+  case guild_state.is_stage(ctx, channel) {
+    True -> Ok(Nil)
+    False ->
+      permissions.check_camera(
+        step.state,
+        user,
+        channel,
+        update.flags.self_video,
+      )
+  }
 }
 
 fn start_join(
@@ -963,12 +988,7 @@ fn continue_update(
       True -> e2ee_check(step, ctx, update, channel_id)
       False -> Ok(Nil)
     })
-    use Nil <- result.try(permissions.check_camera(
-      step.state,
-      user,
-      channel_id,
-      update.flags.self_video,
-    ))
+    use Nil <- result.try(camera_check(step, ctx, user, channel_id, update))
     resolve_keys(step, update, channel_id, entry.viewer_stream_keys(current))
   }
   case checks {

@@ -1576,34 +1576,23 @@
 			"options": ""
 		},
 		{
-			"name": "authorized_ip_trust_keys_v1",
+			"name": "authorized_networks_v1",
 			"columns": [
 				{
 					"name": "user_id",
 					"type": "bigint"
 				},
 				{
-					"name": "trust_key",
+					"name": "network_hash",
 					"type": "text"
-				}
-			],
-			"primary_key": "((user_id), trust_key)",
-			"options": ""
-		},
-		{
-			"name": "authorized_ips_v2",
-			"columns": [
-				{
-					"name": "user_id",
-					"type": "bigint"
 				},
 				{
-					"name": "ip",
-					"type": "text"
+					"name": "last_used_at",
+					"type": "timestamp"
 				}
 			],
-			"primary_key": "((user_id), ip)",
-			"options": ""
+			"primary_key": "((user_id), network_hash)",
+			"options": "default_time_to_live = 7776000"
 		},
 		{
 			"name": "banned_avatar_hashes",
@@ -5095,6 +5084,10 @@
 					"type": "int"
 				},
 				{
+					"name": "max_stage_video_channel_users",
+					"type": "int"
+				},
+				{
 					"name": "disabled_operations",
 					"type": "int"
 				},
@@ -5890,6 +5883,49 @@
 			],
 			"primary_key": "((user_id), code)",
 			"options": ""
+		},
+		{
+			"name": "stage_instances",
+			"columns": [
+				{
+					"name": "guild_id",
+					"type": "bigint"
+				},
+				{
+					"name": "channel_id",
+					"type": "bigint"
+				},
+				{
+					"name": "id",
+					"type": "bigint"
+				},
+				{
+					"name": "topic",
+					"type": "text"
+				},
+				{
+					"name": "privacy_level",
+					"type": "int"
+				},
+				{
+					"name": "discoverable_disabled",
+					"type": "boolean"
+				},
+				{
+					"name": "guild_scheduled_event_id",
+					"type": "bigint"
+				},
+				{
+					"name": "started_by",
+					"type": "bigint"
+				},
+				{
+					"name": "created_at",
+					"type": "timestamp"
+				}
+			],
+			"primary_key": "((guild_id), channel_id)",
+			"options": "default_time_to_live = 0"
 		},
 		{
 			"name": "user_recovery_kits",

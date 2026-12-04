@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ARG SOURCE=export
+ARG BASE=scratch
 
 FROM ubuntu:22.04@sha256:9abcaffc92a5279fff3a6a41635c0800ea33e528425fb389658806476e7defde AS toolchain
 
@@ -43,6 +44,35 @@ RUN --mount=type=cache,target=/opt/toolchain/cargo/registry \
     --mount=type=cache,target=/root/.cache \
     --mount=type=cache,target=/root/go/pkg/mod \
     tools/dist/build.sh /out
+
+FROM ${BASE} AS base
+
+FROM toolchain AS parts
+
+ARG ONLY=server
+ARG PROFILE
+ARG CARGO_BUILD_JOBS
+
+ENV FLUXER_TOOLCHAIN=/opt/toolchain \
+    PNPM_STORE_DIR=/root/.cache/pnpm-store
+
+COPY --from=base /opt/fluxer/current /dist
+WORKDIR /src
+COPY . .
+
+RUN --mount=type=cache,target=/opt/toolchain/cargo/registry \
+    --mount=type=cache,target=/opt/toolchain/cargo/git \
+    --mount=type=cache,target=/src/target \
+    --mount=type=cache,target=/root/.cache \
+    --mount=type=cache,target=/root/go/pkg/mod \
+    tools/dist/build.sh --only "$ONLY" --into /dist --no-pack /out
+
+FROM base AS patched
+
+ARG ONLY=server
+
+COPY --from=parts /dist /opt/fluxer/current
+LABEL app.fluxer.rebuilt="${ONLY}"
 
 FROM scratch AS export
 COPY --from=build /out/*.tar.zst /out/SHA256SUMS /
@@ -97,14 +127,14 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     && sed -ri 's/^#?[[:space:]]*create_main_cluster[[:space:]]*=.*/create_main_cluster = false/' \
         /etc/postgresql-common/createcluster.conf \
     && grep -q '^create_main_cluster = false$' /etc/postgresql-common/createcluster.conf \
-    && apt-get install -y --no-install-recommends tini postgresql-17 $(cat /run/runtime-packages) \
+    && apt-get install -y --no-install-recommends tini libnss-wrapper postgresql-17 $(cat /run/runtime-packages) \
     && test ! -e /etc/postgresql/17/main
 
 COPY --from=unpack /release /opt/fluxer/current
 
 RUN groupadd --gid 65532 fluxer \
     && useradd --uid 65532 --gid 65532 --home-dir /var/lib/fluxer --no-create-home --shell /usr/sbin/nologin fluxer \
-    && install -d -o 65532 -g 65532 -m 0700 /var/lib/fluxer /run/fluxer \
+    && install -d -o 65532 -g 65532 -m 1777 /var/lib/fluxer /run/fluxer \
     && for f in /opt/fluxer/current/bin/* /opt/fluxer/current/gateway/erts-*/bin/beam.smp; do \
         out="$(ldd "$f" 2>&1)" || continue; \
         if printf '%s\n' "$out" | grep 'not found'; then echo "$f has unresolved libraries" >&2; exit 1; fi; \

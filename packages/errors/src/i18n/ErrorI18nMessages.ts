@@ -180,6 +180,8 @@ export const ERROR_I18N_MESSAGES = {
 	'attachments_and_uploads.unresolved_attachment_url':
 		'Unresolved `attachment://` URL detected. This should have been resolved before embed processing.',
 	'attachments_and_uploads.uploaded_attachment_not_found': "Uploaded attachment {filename} wasn't found.",
+	'attachments_and_uploads.uploaded_parts_missing':
+		'Some parts of this upload are missing. Upload them again, then finish the upload.',
 	'auth_and_oauth.bot_already_in_guild': 'This bot is already in the community.',
 	'auth_and_oauth.bot_users_cannot_create_auth_sessions': "Bot users can't create auth sessions.",
 	'auth_and_oauth.bot_users_cannot_use_auth_endpoints': "Bot users can't use auth endpoints.",
@@ -684,6 +686,19 @@ export const ERROR_I18N_MESSAGES = {
 	'roles.invalid_role_id': 'Invalid role ID: {roleId}.',
 	'roles.parse_and_users_or_roles_cannot_be_used_together':
 		"You can't use `parse` together with `allowed_mentions.users` or `allowed_mentions.roles`.",
+	'stages.cannot_be_peer_to_peer': 'Stages always connect through a voice server.',
+	'stages.cannot_change_channel_type': "Voice channels and stages can't be converted into each other.",
+	'stages.channel_must_be_stage': "This channel isn't a stage.",
+	'stages.client_unsupported': 'Update the app to join stages.',
+	'stages.privacy_level_unsupported': 'Stages can only be open to members of the community.',
+	'stages.request_queue_full': 'Too many people are waiting to speak. Try again later.',
+	'stages.request_to_speak_timestamp_invalid': "The request to speak time can't be more than 7 days ahead.",
+	'stages.speakers_full': 'This stage already has as many speakers as it can have.',
+	'stages.stage_already_open': 'This stage has already started.',
+	'stages.stage_channels_unavailable': "Stages aren't available in this community.",
+	'stages.stage_full': 'This stage is full.',
+	'stages.stage_unavailable': "Stages aren't available right now. Try again in a moment.",
+	'stages.user_not_in_stage': "This user isn't in the stage.",
 	'stickers_and_emojis.custom_emoji_not_found': "Custom emoji wasn't found.",
 	'stickers_and_emojis.custom_sticker_not_found': "Custom sticker wasn't found.",
 	'stickers_and_emojis.max_reactions_reached':
@@ -738,6 +753,7 @@ export const ERROR_I18N_MESSAGES = {
 	'threads.thread_locked': 'This thread is locked.',
 	'tickets.ticket_already_completed': 'This ticket has already been completed.',
 	'tos_and_age.date_of_birth_format_invalid': 'Enter your real date of birth.',
+	'tos_and_age.date_of_birth_implausible': "That date of birth doesn't look right. Check the year.",
 	'tos_and_age.must_agree_to_tos_and_privacy': 'You need to accept the terms of service to create an account.',
 	'tos_and_age.must_be_minimum_age':
 		'You must be at least {minAge, plural, one {# year} other {# years}} old to create an account.',
@@ -746,13 +762,16 @@ export const ERROR_I18N_MESSAGES = {
 	'unknown_entities.unknown_channel': "Channel wasn't found.",
 	'unknown_entities.unknown_forum_tag': "Tag wasn't found.",
 	'unknown_entities.unknown_guild': "Community wasn't found.",
+	'unknown_entities.unknown_guild_scheduled_event': "This event doesn't exist.",
 	'unknown_entities.unknown_invite': "Invite wasn't found or is no longer valid.",
 	'unknown_entities.unknown_member': "Member wasn't found in this community.",
 	'unknown_entities.unknown_message': "Message wasn't found.",
 	'unknown_entities.unknown_role': "Role wasn't found.",
+	'unknown_entities.unknown_stage_instance': "This stage isn't live.",
 	'unknown_entities.unknown_user': "User wasn't found.",
 	'unknown_entities.unknown_thread_member': "Thread member wasn't found.",
 	'unknown_entities.unknown_user_flag': "The specified user flag isn't recognized.",
+	'unknown_entities.unknown_voice_state': "This user isn't in voice.",
 	'urls.invalid_url_format': 'Invalid URL format.',
 	'urls.invalid_url_or_attachment_reference': 'Invalid URL format or attachment reference.',
 	'urls.url_hostname_not_resolvable':

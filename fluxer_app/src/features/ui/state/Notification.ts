@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {Routes} from '@app/app/Routes';
+import ScreenReaderAnnouncements from '@app/features/accessibility/state/ScreenReaderAnnouncements';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import Accounts from '@app/features/auth/state/Accounts';
 import Authentication from '@app/features/auth/state/Authentication';
@@ -42,7 +43,7 @@ import UserGuildSettings from '@app/features/user/state/UserGuildSettings';
 import Users from '@app/features/user/state/Users';
 import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
 import {FAVORITES_GUILD_ID as ME} from '@fluxer/constants/src/AppConstants';
-import {ChannelTypes, MessageFlags} from '@fluxer/constants/src/ChannelConstants';
+import {ChannelTypes, isGuildVoiceLikeChannelType, MessageFlags} from '@fluxer/constants/src/ChannelConstants';
 import {MessageNotifications} from '@fluxer/constants/src/NotificationConstants';
 import {StatusTypes} from '@fluxer/constants/src/StatusConstants';
 import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
@@ -63,6 +64,16 @@ const SENT_YOU_A_FRIEND_REQUEST_DESCRIPTOR = msg({
 const IS_NOW_YOUR_FRIEND_DESCRIPTOR = msg({
 	message: '{displayName} is now your friend!',
 	comment: 'Toast title announcing a newly accepted friend request.',
+});
+const MENTION_ANNOUNCEMENT_DESCRIPTOR = msg({
+	message: '{authorName} mentioned you in {channelName}: {messageText}',
+	comment:
+		'Screen reader announcement when a message in a channel the reader is not looking at mentions them. authorName is who sent it, channelName is the channel name without a hash sign, messageText is a short preview of the message.',
+});
+const DIRECT_MESSAGE_ANNOUNCEMENT_DESCRIPTOR = msg({
+	message: 'Direct message from {authorName}: {messageText}',
+	comment:
+		'Screen reader announcement when a direct message arrives in a conversation the reader is not looking at. authorName is who sent it, messageText is a short preview of the message.',
 });
 const logger = new Logger('Notification');
 const shouldManagePushSubscriptions = (): boolean => isInstalledPwa();
@@ -286,9 +297,10 @@ class NotificationState {
 		switch (channel.type) {
 			case ChannelTypes.GUILD_TEXT:
 			case ChannelTypes.GUILD_ANNOUNCEMENT:
-			case ChannelTypes.GUILD_VOICE: {
+			case ChannelTypes.GUILD_VOICE:
+			case ChannelTypes.GUILD_STAGE_VOICE: {
 				const guild = channel.guildId ? Guilds.getGuild(channel.guildId) : null;
-				const channelLabel = `${channel.type === ChannelTypes.GUILD_VOICE ? '' : '#'}${channel.name}`;
+				const channelLabel = `${isGuildVoiceLikeChannelType(channel.type) ? '' : '#'}${channel.name}`;
 				const context = guild ? `${channelLabel}, ${guild.name}` : channelLabel;
 				if (useMacOSNotificationPresentation) {
 					subtitle = context;
@@ -350,6 +362,20 @@ class NotificationState {
 		}
 	}
 
+	private announceMention({messageRecord, user, channel}: NotificationData): void {
+		const i18n = this.i18n;
+		if (!i18n) return;
+		const authorName = NicknameUtils.getNickname(user, channel.guildId, channel.id);
+		const messageText = buildMessageNotificationBody(messageRecord, i18n, true);
+		if (channel.isPrivate()) {
+			ScreenReaderAnnouncements.announce(i18n._(DIRECT_MESSAGE_ANNOUNCEMENT_DESCRIPTOR, {authorName, messageText}));
+			return;
+		}
+		ScreenReaderAnnouncements.announce(
+			i18n._(MENTION_ANNOUNCEMENT_DESCRIPTOR, {authorName, channelName: channel.name ?? '', messageText}),
+		);
+	}
+
 	private playForegroundObscuredNotificationSound(channel: Channel): void {
 		if (channel.isPrivate()) {
 			NotificationUtils.playDirectMessageNotificationSoundIfEnabled();
@@ -383,6 +409,9 @@ class NotificationState {
 		}
 		if (!this.claimNotification(message.id)) {
 			return false;
+		}
+		if (this.isMessageMentionLike(channel, messageRecord, currentUser)) {
+			this.announceMention(notificationData);
 		}
 		if (isFocusedViewingChannel && Modal.hasModalOpen()) {
 			this.playForegroundObscuredNotificationSound(channel);

@@ -158,7 +158,7 @@ export interface MasterConfig {
 			discovery_transport_endpoint: string;
 			worker?: {
 				mode?: 'all_lanes' | 'single_lane' | 'single_task';
-				lane?: 'realtime' | 'unfurl' | 'lifecycle' | 'batch' | 'crosspost';
+				lane?: 'realtime' | 'unfurl' | 'lifecycle' | 'batch' | 'crosspost' | 'email';
 				task?: string;
 				enable_cron_scheduler?: boolean;
 				metrics_port?: number;
@@ -169,6 +169,7 @@ export interface MasterConfig {
 					lifecycle?: number;
 					batch?: number;
 					crosspost?: number;
+					email?: number;
 				};
 			};
 			storage_change_feed?: {
@@ -265,8 +266,10 @@ export interface MasterConfig {
 			app_base_url: string;
 			webhook_secret?: string;
 			smtp?: SmtpConfig;
+			outbox_templates?: Array<string>;
 			fallback?: {
 				domains: Array<string>;
+				failover?: boolean;
 				smtp: SmtpConfig & {headers?: Record<string, string>};
 			};
 		};
@@ -290,6 +293,8 @@ export interface MasterConfig {
 			health_interval_ms?: number;
 			participant_sweep_enabled?: boolean;
 			participant_sweep_dry_run?: boolean;
+			stage_relay_url?: string;
+			stage_relay_secret?: string;
 		};
 		search: {
 			engine: 'elasticsearch' | 'meilisearch' | 'none';

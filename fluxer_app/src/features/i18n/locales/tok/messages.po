@@ -180,6 +180,11 @@ msgstr ""
 msgid "{actor} changed the permission overrides of the media channel {channel}"
 msgstr ""
 
+#. Activity log summary for an older entry that only recorded that the permission overrides of a stage channel were changed, without saying which. A permission override is a channel-level exception to the permissions of a role or member. Use the same word for override as the channel permissions settings, such as Add override. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} changed the permission overrides of the stage channel {channel}"
+msgstr ""
+
 #. Activity log summary for an older entry that only recorded that the permission overrides of a text channel were changed, without saying which. A permission override is a channel-level exception to the permissions of a role or member. It allows or denies chosen permissions in one channel or category only. Use the same word for override as the channel permissions settings, such as Add override. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the channel, shown as a channel chip with its name.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
 msgid "{actor} changed the permission overrides of the text channel {channel}"
@@ -288,6 +293,16 @@ msgstr ""
 #. Activity log summary for a role that was created in the community. {actor} is the member who created it, shown as a clickable user chip, or the word System. {role} is the new role, shown in bold with its name, or deleted-role when its name is unknown. The app adds the bold, so do not add ** or <b>. Use the same word for role as the rest of the app.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogRoleMessages.ts
 msgid "{actor} created the role {role}"
+msgstr ""
+
+#. Activity log summary when a stage channel was created. A stage channel is a voice channel where a few speakers talk to a large audience. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the new channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} created the stage channel {channel}"
+msgstr ""
+
+#. Activity log summary when a stage channel was created inside a category. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the new channel, shown as a channel chip with its name. {category} is the category that holds it, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} created the stage channel {channel} in {category}"
 msgstr ""
 
 #. Activity log summary when a text channel was created. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the new channel, shown as a channel chip with its name.
@@ -415,6 +430,11 @@ msgstr ""
 msgid "{actor} deleted the role {role}"
 msgstr ""
 
+#. Activity log summary when a stage channel was deleted. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the deleted channel, shown as a channel chip with the name it had.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} deleted the stage channel {channel}"
+msgstr ""
+
 #. Activity log summary for a sticker that was deleted from the community. {actor} is the member who deleted it, shown as a clickable user chip, or the word System. {name} is the name of the deleted sticker, shown in bold. The app adds the bold, so do not add ** or <b>.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogExpressionMessageMessages.ts
 msgid "{actor} deleted the sticker {name}"
@@ -463,6 +483,11 @@ msgstr ""
 #. Activity log summary for a member who removed themselves from a voice channel using moderator tools, when the channel was not recorded. {actor} is that member, shown as a clickable user chip.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
 msgid "{actor} disconnected from voice"
+msgstr ""
+
+#. Activity log summary when a stage was ended. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the stage channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogStagePresentation.ts
+msgid "{actor} ended the stage in {channel}"
 msgstr ""
 
 #. Activity log summary when a member followed an announcement channel, so messages published there are now copied into a channel of this community. {actor} is the member who followed it, shown as a clickable user chip, or the word System. {channel} is the channel in this community that receives the copies, shown as a channel chip.
@@ -670,6 +695,11 @@ msgstr ""
 msgid "{actor} renamed the role {oldName} to {newName}"
 msgstr ""
 
+#. Activity log summary when the only change to a stage channel was its name. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {oldName} is the name before the change and {newName} the name after, both shown in bold. The app adds the bold, so do not add ** or <b>.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} renamed the stage channel {oldName} to {newName}"
+msgstr ""
+
 #. Activity log summary for a sticker that got a new name and no other change. Only the name changed. The sticker was not replaced with a different one. {actor} is the member who renamed it, shown as a clickable user chip, or the word System. {oldName} is the previous sticker name and {newName} is the new one, both shown in bold. The app adds the bold, so do not add ** or <b>.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogExpressionMessageMessages.ts
 msgid "{actor} renamed the sticker {oldName} to {newName}"
@@ -743,6 +773,11 @@ msgstr ""
 #. Activity log summary for a member who gave themselves a nickname in the community. "Their" means the same member as {actor}. {actor} is that member, shown as a clickable user chip. {nick} is the new nickname. The app shows it in bold, so do not add ** or <b>.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
 msgid "{actor} set their nickname to {nick}"
+msgstr ""
+
+#. Activity log summary when a stage was started. A stage is a live event in a stage channel where a few speakers talk to a large audience. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the stage channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogStagePresentation.ts
+msgid "{actor} started the stage in {channel}"
 msgstr ""
 
 #. Activity log summary when a thread was created. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the thread, shown as a channel chip with its name.
@@ -885,6 +920,16 @@ msgstr ""
 msgid "{actor} updated the roles of {target}"
 msgstr ""
 
+#. Activity log summary when settings of a stage channel were changed. The changes are listed as detail rows below it. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} updated the stage channel {channel}"
+msgstr ""
+
+#. Activity log summary when a live stage was changed, for example its topic. The changes are listed as detail rows below it. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the stage channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogStagePresentation.ts
+msgid "{actor} updated the stage in {channel}"
+msgstr ""
+
 #. Activity log summary for a sticker that was edited. The changes are listed as detail lines below it. {actor} is the member who edited it, shown as a clickable user chip, or the word System. {name} is the sticker name, shown in bold. The app adds the bold, so do not add ** or <b>.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogExpressionMessageMessages.ts
 msgid "{actor} updated the sticker {name}"
@@ -1023,6 +1068,11 @@ msgstr ""
 msgid "{appName} will restart to finish updating."
 msgstr ""
 
+#. Screen reader announcement when a message in a channel the reader is not looking at mentions them. authorName is who sent it, channelName is the channel name without a hash sign, messageText is a short preview of the message.
+#: src/features/ui/state/Notification.ts
+msgid "{authorName} mentioned you in {channelName}: {messageText}"
+msgstr ""
+
 #. TTS sentence spoken for a normal message. {authorName} is the author display name, {formatted} is the speakable message body.
 #: src/features/voice/utils/TtsTextFormatter.ts
 msgid "{authorName} said: {formatted}"
@@ -1043,6 +1093,11 @@ msgstr ""
 #: src/features/channel/components/direct_message/DMListItem.tsx
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "{authorName}:"
+msgstr ""
+
+#. Screen reader announcement for one new message in the open channel. authorName is who sent it, messageText is a short preview of the message.
+#: src/features/channel/components/NewMessageAnnouncer.tsx
+msgid "{authorName}: {messageText}"
 msgstr ""
 
 #. Confirmation body when the recipient prefers no @mention on replies but the user enabled it. authorNickname is the recipient display name. The @ character is literal.
@@ -1199,6 +1254,11 @@ msgstr ""
 msgid "{count, plural, one {# attachment} other {# attachments}}"
 msgstr ""
 
+#. Screen reader fragment listing the files attached to a message. count is the number of files, fileNames is a comma separated list of their names or descriptions.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "{count, plural, one {# attachment} other {# attachments}}: {fileNames}"
+msgstr ""
+
 #. Read out by screen readers while typing in the badge filter of the "Badges" profile settings, with the number of badges that match.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "{count, plural, one {# badge matches} other {# badges match}}"
@@ -1264,6 +1324,16 @@ msgstr ""
 msgid "{count, plural, one {# image} other {# images}}"
 msgstr ""
 
+#. Number of people in the audience of a stage channel. Shown under the stage topic and in the channel list. In very large stages that you have not opened, the server rounds it, so it can be a round figure like 1,200.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{count, plural, one {# in audience} other {# in audience}}"
+msgstr ""
+
+#. Screen reader fragment for link previews (embeds) without a title on a message. count is the number.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "{count, plural, one {# link preview} other {# link previews}}"
+msgstr ""
+
 #. Title of the gift send dialog after several gift links were made at once. The links are listed under it.
 #: src/features/gift/components/GiftSendModal.tsx
 msgid "{count, plural, one {# link ready} other {# links ready}}"
@@ -1306,6 +1376,11 @@ msgstr ""
 msgid "{count, plural, one {# new message} other {# new messages}}"
 msgstr ""
 
+#. Screen reader announcement when several new messages arrive in the open channel at once. count is how many, authorName and messageText describe the newest one.
+#: src/features/channel/components/NewMessageAnnouncer.tsx
+msgid "{count, plural, one {# new message} other {# new messages}}, latest from {authorName}: {messageText}"
+msgstr ""
+
 #. Short label in the footer of a forum post card, meaning "# new messages". count is the number of unread messages. Keep it as short as possible. It shares one line with the message count and the time.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgctxt "forum-card-footer"
@@ -1323,6 +1398,11 @@ msgstr ""
 
 #: src/features/voice/components/VoiceCallView.tsx
 msgid "{count, plural, one {# participant in call} other {# participants in call}}"
+msgstr ""
+
+#. Shown under the channel name before joining a live stage when two or more people are on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{count, plural, one {# person is speaking.} other {# people are speaking.}}"
 msgstr ""
 
 #. Label on the collapsed block in the message list that hides suspected spam. count is how many messages are hidden; clicking the label reveals them.
@@ -1351,6 +1431,16 @@ msgstr ""
 #. Option of the "Tab size" setting in the quick CSS editor.
 #: src/features/theme_settings/components/QuickCssEditorSettings.tsx
 msgid "{count, plural, one {# space} other {# spaces}}"
+msgstr ""
+
+#. Number of people on stage in a live stage channel. Shown under the stage topic.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{count, plural, one {# speaking} other {# speaking}}"
+msgstr ""
+
+#. Screen reader fragment listing the stickers on a message. count is the number of stickers, stickerNames is a comma separated list of their names.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "{count, plural, one {# sticker} other {# stickers}}: {stickerNames}"
 msgstr ""
 
 #. Screen-reader live-region announcement listing the number of message search suggestions. Preserve {count}; it is inserted by code.
@@ -1515,6 +1605,14 @@ msgid "{count, plural, one {You're already connected to this voice channel from 
 msgstr ""
 
 #: src/features/voice/components/alerts/VoiceConnectionConfirmModal.tsx
+msgid "{count, plural, one {You're already in this stage on # other device. What would you like to do?} other {You're already in this stage on # other devices. What would you like to do?}}"
+msgstr ""
+
+#: src/features/voice/components/alerts/VoiceConnectionConfirmModal.tsx
+msgid "{count, plural, one {You're already in this stage on another device. Switch to this device or cancel.} other {You're already using all # allowed connections for this stage. Switch to this device or cancel.}}"
+msgstr ""
+
+#: src/features/voice/components/alerts/VoiceConnectionConfirmModal.tsx
 msgid "{count, plural, one {You're already using the one allowed connection for this voice channel. Switch to this device or cancel.} other {You're already using all # allowed connections for this voice channel. Switch to this device or cancel.}}"
 msgstr ""
 
@@ -1529,6 +1627,11 @@ msgstr ""
 #. Note under the Operator Pass total when buying more than one pass. {count} is the number of passes, 2 or more, and {price} the price of one pass with currency, including tax. The passes are paid once and never renew.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassPriceBlock.tsx
 msgid "{count} × {price}, including tax, paid once."
+msgstr ""
+
+#. Character counter next to the stage topic field. {count} is the current length and {max} the limit.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{count}/{max}"
 msgstr ""
 
 #. Custom status clear-time label. dayLabel is a relative day such as "today" or a formatted date; timeString is the localized time.
@@ -1648,6 +1751,11 @@ msgstr ""
 msgid "{emojiName} (failed to load)"
 msgstr ""
 
+#. Screen reader fragment for one reaction on a message, such as "thumbsup, 2 reactions". emojiName is the emoji name, count is how many people reacted with it.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "{emojiName}, {count, plural, one {# reaction} other {# reactions}}"
+msgstr ""
+
 #. Short label in the shared app message reactions content. Preserve placeholders {emojiName}, {reactionCountText}; they are inserted by code.
 #: src/features/app/components/shared/MessageReactionsContent.tsx
 msgid "{emojiName}, {reactionCountText}"
@@ -1681,6 +1789,16 @@ msgstr ""
 #. Time window preset label shown as a standalone duration in option lists. The number is interpolated.
 #: src/features/app/config/TimeWindowPresets.ts
 msgid "{fifteenMinutes} minutes"
+msgstr ""
+
+#. Shown before joining a live stage when two people are on stage. The placeholders are their display names.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{first} and {second} are speaking"
+msgstr ""
+
+#. Shown before joining a live stage when three or more people are on stage. The placeholders are the first two display names and how many more speakers there are.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{first}, {second} and {count, plural, one {# other} other {# others}} are speaking"
 msgstr ""
 
 #. Short label in the sidebar navigation guild folder item. Preserve {folderName}; it is inserted by code.
@@ -1822,24 +1940,9 @@ msgstr ""
 msgid "{length, plural, one {# app} other {# apps}}"
 msgstr ""
 
-#. Screen-reader fragment listing multiple attachments on a message. length is the count.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "{length, plural, one {# attachment} other {# attachments}}"
-msgstr ""
-
 #. Summary chip text in the mobile channel search sheet when more than one channel is selected. length is the count.
 #: src/features/channel/components/bottomsheets/ChannelSearchBottomSheet.tsx
 msgid "{length, plural, one {# channel} other {# channels}}"
-msgstr ""
-
-#. Screen-reader fragment listing multiple embeds on a message. length is the count.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "{length, plural, one {# embed} other {# embeds}}"
-msgstr ""
-
-#. Screen-reader fragment listing multiple stickers on a message. length is the count.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "{length, plural, one {# sticker} other {# stickers}}"
 msgstr ""
 
 #. Summary chip text in the mobile channel search sheet when multiple content types are selected. length is the count.
@@ -1957,14 +2060,49 @@ msgstr ""
 msgid "{name} ({host})"
 msgstr ""
 
+#. Says who is speaking on the live stage card above the channel list. The placeholder is the first speaker, the count is how many more people are speaking.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name} and {count, plural, one {# other} other {# others}}"
+msgstr ""
+
 #. Default name for a role created by duplicating another role in the community roles settings tab. {name} is the source role name; translate the whole label so "copy" can move or inflect as the language needs.
 #: src/features/guild/components/modals/guild_tabs/GuildRolesTab.tsx
 msgid "{name} copy"
 msgstr ""
 
+#. Shown under the channel name before joining a live stage when one person is on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name} is currently speaking."
+msgstr ""
+
 #. Title of the last setup wizard screen. name is the instance name.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "{name} is ready"
+msgstr ""
+
+#. Shown before joining a live stage when one person is on stage. The placeholder is their display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name} is speaking"
+msgstr ""
+
+#. Accessible label of a person in the stage audience who asked to speak. The placeholder is the display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name}, hand raised"
+msgstr ""
+
+#. Accessible label of a person in the stage audience who was invited to speak and has not answered. The placeholder is the display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name}, invited to speak"
+msgstr ""
+
+#. Accessible label of a speaker tile in a stage. The placeholder is the display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name}, speaker"
+msgstr ""
+
+#. Accessible label of a muted speaker tile in a stage. The placeholder is the display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name}, speaker, muted"
 msgstr ""
 
 #. Time window preset label for a single-hour interval. The number is interpolated.
@@ -2545,6 +2683,24 @@ msgstr ""
 msgid "{username} changed the channel name."
 msgstr ""
 
+#. Plain text of the system message posted when a stage topic changes. {topic} is the new topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} changed the stage topic to {topic}."
+msgstr ""
+
+#. Plain text of the system message posted when someone ends a stage. {topic} is the stage topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} ended the stage {topic}."
+msgstr ""
+
+#. Plain text of the system message posted when a stage ends.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} ended the stage."
+msgstr ""
+
 #. Plain-text system message used in previews and screen readers when someone makes this channel follow an announcement channel. name is the follower webhook name, usually the source community and channel.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 msgid "{username} followed {name} into this channel. Messages published there will appear here."
@@ -2553,6 +2709,12 @@ msgstr ""
 #. System message in a group DM when a member removes themself from the group.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 msgid "{username} has left the group."
+msgstr ""
+
+#. Plain text of the system message posted when someone becomes a speaker in a stage.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} is now a speaker."
 msgstr ""
 
 #. Option under "Theme to edit" for the current account's own theme. {username} is the account's username and {instanceName} is the instance it is on, like fluxer.app.
@@ -2585,6 +2747,12 @@ msgstr ""
 msgid "{username} removed someone from the group."
 msgstr ""
 
+#. Plain text of the system message posted when someone first asks to speak in a stage.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} requested to speak."
+msgstr ""
+
 #. System message shown inline when a user starts a voice or video call in a DM or group DM.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 msgid "{username} started a call."
@@ -2593,6 +2761,18 @@ msgstr ""
 #. Plain text summary of the thread created system message. username is the author, threadName the thread name.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 msgid "{username} started a thread: {threadName}"
+msgstr ""
+
+#. Plain text of the system message posted when a stage starts. {topic} is the stage topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} started the stage {topic}."
+msgstr ""
+
+#. Plain text of the system message posted when a stage starts without a topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} started the stage."
 msgstr ""
 
 #. Download speed in kilobytes per second in the desktop update window. {value} is an already formatted number. Use the local abbreviation.
@@ -3079,6 +3259,11 @@ msgstr ""
 msgid "a minute"
 msgstr ""
 
+#. Toast shown when a stage moderator moves you off the stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "A moderator moved you to the audience."
+msgstr ""
+
 #. Desktop updater modal body when the exact target version is unknown. productName is the app name.
 #: src/features/updater/commands/UpdaterModalCommands.tsx
 msgid "A new desktop version is available. Download the installer, then run it to update {productName}."
@@ -3215,6 +3400,12 @@ msgstr "o lon e ni"
 #. Button label for accepting an incoming direct call. Means answering a ringing call, not approving a request.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgctxt "incoming-call-action"
+msgid "Accept"
+msgstr ""
+
+#. Button on the bar at the top of the app for a stage listener who was invited to speak by a moderator. Puts them on stage with their microphone still off. Next to it is a button that declines the invite.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgctxt "stage-speaker-invite"
 msgid "Accept"
 msgstr ""
 
@@ -3602,6 +3793,11 @@ msgstr ""
 #. Placeholder in the tag input on the form for applying to Explore. "Enter" refers to the Enter/Return key.
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "Add a tag and press Enter"
+msgstr ""
+
+#. Error under the stage topic field when the topic is empty or only spaces.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Add a topic for the stage."
 msgstr ""
 
 #. Placeholder inside the empty channel topic input in channel settings.
@@ -4657,6 +4853,11 @@ msgstr ""
 msgid "Allow pressing Escape to exit keyboard navigation mode"
 msgstr ""
 
+#. Switch at the top of the requests to speak panel for stage moderators. When on, everyone in the community can raise their hand in this stage. @everyone is the name of the role that every member has.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Allow requests from @everyone"
+msgstr ""
+
 #. Toggle label that allows role mentions in notifications.
 #: src/features/ui/action_menu/items/BulkSettingsMenuItems.tsx
 msgid "Allow role mentions"
@@ -5623,6 +5824,16 @@ msgstr ""
 msgid "Ask for a second step after your password when you sign in."
 msgstr ""
 
+#. Permission description in the role/permission editor for the Request to Speak permission at community scope. Stage moderators are members who can manage the channel, mute members and move members.
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Ask to speak in stage channels. Stage moderators decide who becomes a speaker."
+msgstr ""
+
+#. Permission description in the channel-scoped permissions editor for the Request to Speak permission.
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Ask to speak in this stage. Stage moderators decide who becomes a speaker."
+msgstr ""
+
 #. Detail next to an uploaded theme asset in the completion list of the quick CSS editor.
 #: src/features/theme_settings/editor/CssCompletions.ts
 msgid "Asset"
@@ -5652,11 +5863,6 @@ msgstr ""
 #. Permission name: allows uploading files to messages.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Attach files"
-msgstr ""
-
-#. Screen-reader fragment listing one attachment on a message. Lowercase because it appears inside a longer sentence.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "attachment"
 msgstr ""
 
 #. Accessible label for a thumbnail in the media viewer. index1 is the 1-based attachment index.
@@ -5736,6 +5942,11 @@ msgstr ""
 #. Description of keeping attachments in the setup wizard.
 #: src/features/app/components/setup/SetupAttachmentsStep.tsx
 msgid "Attachments stay until someone deletes them."
+msgstr ""
+
+#. Heading above the list of people listening in a stage channel.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Audience"
 msgstr ""
 
 #. Generic tab / section / category label for audio content or settings.
@@ -7509,6 +7720,11 @@ msgstr ""
 msgid "Cancel import"
 msgstr ""
 
+#. Action for stage moderators that takes back an open invite to speak, so the member stays in the audience.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Cancel invite"
+msgstr ""
+
 #. Billing button that cancels a scheduled move to a lower subscription price.
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionActions.tsx
 msgid "Cancel price change"
@@ -7520,7 +7736,9 @@ msgid "Cancel reply"
 msgstr ""
 
 #. Button or menu action label in the channel and chat mobile friend request item. Keep it concise.
+#. Tooltip of the hand button for a stage listener whose hand is raised. Takes back their request to speak.
 #: src/features/channel/components/friends/MobileFriendRequestItem.tsx
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Cancel request"
 msgstr ""
 
@@ -8123,6 +8341,11 @@ msgstr ""
 msgid "Changed the topic from {oldText} to {newText}"
 msgstr ""
 
+#. Activity log detail row under an updated stage whose topic changed. Past tense record, never an instruction. {oldTopic} and {newTopic} are shown as quoted text by the app.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogStagePresentation.ts
+msgid "Changed the topic from {oldTopic} to {newTopic}"
+msgstr ""
+
 #. Activity log detail row under an updated voice channel whose maximum number of people who can join at once changed. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person. {oldCount} is the maximum before the change and {newCount} the maximum after, both plain numbers.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
 msgid "Changed the user limit from {oldCount} to {newCount}"
@@ -8386,10 +8609,12 @@ msgstr ""
 msgid "Characters in a single message"
 msgstr ""
 
+#. Button in the stage header that shows or hides the text chat of the stage channel.
 #. Short heading in the keyboard shortcuts cheatsheet.
 #. User settings tab for chat message, media, and input behavior.
 #: src/features/input/components/modals/KeyboardShortcutsCheatsheetModal.tsx
 #: src/features/user/utils/UserMessageDescriptors.ts
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Chat"
 msgstr ""
 
@@ -9451,6 +9676,11 @@ msgstr ""
 msgid "Collapse {folderName}"
 msgstr ""
 
+#. Accessible label of the stage section heading button while the section is open. The placeholder is the section name, Speakers or Audience.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Collapse {section}"
+msgstr ""
+
 #. Action label that collapses every channel category.
 #: src/features/ui/action_menu/items/CategoryMenuData.tsx
 msgid "Collapse all categories"
@@ -9624,6 +9854,11 @@ msgstr ""
 
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 msgid "Communities listed in Explore need at least email verification. You can't pick \"None\" while your community is listed in Explore."
+msgstr ""
+
+#. Screen reader label for the vertical list of communities and direct messages on the left edge of the app.
+#: src/features/app/components/layout/GuildsLayout.tsx
+msgid "Communities sidebar"
 msgstr ""
 
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/DefaultNotificationsSection.tsx
@@ -10599,6 +10834,11 @@ msgstr ""
 #. Quiet text button on the sign-in screen that creates an account without an email address.
 #: src/features/auth/flow/identifier_first/AuthIdentifierEmailStep.tsx
 msgid "Continue without email"
+msgstr ""
+
+#. Secondary button for stage moderators on a stage that has not started. Joins the stage without making it live, for example for a sound check.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Continue without starting"
 msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -12762,7 +13002,6 @@ msgstr ""
 
 #. Short label in the authentication auth minimal register form core. Keep the tone plain and specific.
 #. Short label in the authentication auth register form core. Keep the tone plain and specific.
-#. Short label in the authentication date of birth field. Keep the tone plain and specific.
 #: src/features/auth/flow/AuthRegisterFormCore.tsx
 #: src/features/auth/flow/DateOfBirthField.tsx
 msgid "Date of birth"
@@ -12916,8 +13155,10 @@ msgstr ""
 msgid "Decision ID: {decisionId}"
 msgstr ""
 
+#. Button for a stage listener who was invited to speak. Keeps them in the audience.
 #. Button that declines an incoming Operator Pass offer.
 #: src/features/premium/components/operator_pass/OperatorPassOfferModal.tsx
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Decline"
 msgstr ""
 
@@ -13819,6 +14060,11 @@ msgstr ""
 msgid "Direct message"
 msgstr ""
 
+#. Screen reader announcement when a direct message arrives in a conversation the reader is not looking at. authorName is who sent it, messageText is a short preview of the message.
+#: src/features/ui/state/Notification.ts
+msgid "Direct message from {authorName}: {messageText}"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
 msgid "Direct message inbox preview"
@@ -14106,6 +14352,11 @@ msgstr "sina wile ala wile weka e {providerName}?"
 msgid "Disconnect all devices"
 msgstr ""
 
+#. Button in the dialog when the last stage moderator disconnects. Disconnects and ends the stage for everyone.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Disconnect and end"
+msgstr ""
+
 #. Voice menu action that disconnects one active device or session from voice chat.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "Disconnect device"
@@ -14148,8 +14399,10 @@ msgstr ""
 msgid "Discriminator"
 msgstr ""
 
+#. Button in the requests to speak panel for stage moderators that turns down a request to speak.
 #. Generic button label that dismisses a banner, modal, sheet, or prompt without taking the primary action.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Dismiss"
 msgstr ""
 
@@ -14167,6 +14420,11 @@ msgstr ""
 #. Short label in the recent mentions page. Keep it concise.
 #: src/features/messaging/components/pages/RecentMentionsPage.tsx
 msgid "Dismiss mention"
+msgstr ""
+
+#. Button that hides the "requested to speak" message in the stage chat for a stage moderator.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Dismiss message"
 msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -14336,6 +14594,11 @@ msgstr ""
 #. Confirmation prompt in the connections tab. Keep the tone plain and specific.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/ConnectionsTab.tsx
 msgid "Do you also want to block direct messages from members of your existing communities?"
+msgstr ""
+
+#. Title of the dialog when the last stage moderator on stage disconnects from a live stage. The moderator can leave and keep the stage live, or leave and end it.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Do you want to also end the stage?"
 msgstr ""
 
 #. Body of the confirmation shown before joining a community listed in Explore from an expression info card. {communityName} is the community name.
@@ -15109,6 +15372,11 @@ msgstr ""
 msgid "Edit thread"
 msgstr ""
 
+#. Button for stage moderators that changes the topic of the live stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Edit topic"
+msgstr ""
+
 #. Button or menu action label in the add custom search engine modal. Keep it concise.
 #: src/features/user/components/modals/tabs/chat_settings_tab/AddCustomSearchEngineModal.tsx
 msgid "Edit translation provider"
@@ -15150,6 +15418,11 @@ msgstr ""
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
 msgid "Editable text:"
+msgstr ""
+
+#. Screen reader fragment for a message that has been edited. Lowercase because it appears inside a longer sentence.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "edited"
 msgstr ""
 
 #. Activity log detail row under a forum channel whose post tag was renamed or changed. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. {name} is the new tag name in bold.
@@ -15270,11 +15543,6 @@ msgstr ""
 
 #: src/features/user/components/modals/BouncedEmailChangeModal.tsx
 msgid "Emails to your current address are not being delivered. Enter a new email and we'll send a code there."
-msgstr ""
-
-#. Screen-reader fragment listing one embed on a message. Lowercase because it appears inside a longer sentence.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "embed"
 msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -15737,6 +16005,21 @@ msgstr ""
 msgid "End screen share"
 msgstr ""
 
+#. Button for stage moderators that ends the live stage for everyone.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "End stage"
+msgstr ""
+
+#. Menu item on the disconnect button for stage moderators. Ends the live stage for everyone in it.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "End stage for everyone"
+msgstr ""
+
+#. Title of the confirmation dialog before a moderator ends a live stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "End the stage?"
+msgstr ""
+
 #. Pre-join indicator shown beneath the Join button on a DM or group DM call where at least one connected participant (typically an outdated bot) does not support E2EE.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "End-to-end encryption is unavailable because an unsupported participant is in this call."
@@ -16049,7 +16332,7 @@ msgstr ""
 msgid "Enter your password."
 msgstr ""
 
-#. Calm error under the date of birth field when the date is today, in the future, impossible, or more than 120 years ago.
+#. Calm error under the date of birth field when the date does not exist or is more than 120 years ago.
 #: src/features/auth/flow/DateOfBirthField.tsx
 msgid "Enter your real date of birth."
 msgstr ""
@@ -16233,6 +16516,11 @@ msgstr ""
 msgid "Everyone in the call gets Plutonium stream quality for free, with up to 4K source resolution and 60 fps."
 msgstr ""
 
+#. Body of the confirmation dialog before a moderator ends a live stage, when ending it disconnects everyone.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Everyone in the stage is disconnected."
+msgstr ""
+
 #. Description of the single community option in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "Everyone who signs up joins one community that you own, and nobody can create others. This suits a club, a team or a company."
@@ -16290,6 +16578,11 @@ msgstr ""
 msgid "Exit"
 msgstr ""
 
+#. Button next to the stage controls that leaves full screen.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Exit full screen"
+msgstr ""
+
 #. Tooltip / aria label on the fullscreen toggle in the compact voice call tile (currently in fullscreen).
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Exit fullscreen"
@@ -16312,6 +16605,11 @@ msgstr ""
 #. Short label in the unread channels content.
 #: src/features/app/components/floating/UnreadChannelsContent.tsx
 msgid "Expand"
+msgstr ""
+
+#. Accessible label of the stage section heading button while the section is collapsed. The placeholder is the section name, Speakers or Audience.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Expand {section}"
 msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -17593,6 +17891,11 @@ msgstr ""
 msgid "For members of {communityName}"
 msgstr ""
 
+#. Line under the Join without starting option that stage moderators see on a stage that has not started.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "For mic checks. Start when you're ready."
+msgstr ""
+
 #. Warning on GNOME when the push-to-mute shortcut uses a key combination. Letting go of a modifier key such as Ctrl before the main key can leave the microphone muted.
 #: src/features/user/components/modals/tabs/components/SystemShortcutsSection.tsx
 msgid "For push-to-mute, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the microphone can stay muted."
@@ -18069,6 +18372,11 @@ msgstr ""
 #. Title of the row in the Refunds section of the Payments settings where the user can get all the money back for their recent Plutonium purchases.
 #: src/features/app/components/dialogs/components/plutonium/RefundsSection.tsx
 msgid "Full refund"
+msgstr ""
+
+#. Button next to the stage controls, or stage menu item at narrow widths, that shows the stage in full screen.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Full screen"
 msgstr ""
 
 #. Screen-reader-only identity detail appended to a user mention in the message composer. Preserve {tag}; it contains the full user tag.
@@ -18944,6 +19252,11 @@ msgstr ""
 msgid "H.265 (requires opt-in)"
 msgstr ""
 
+#. Status in the voice panel while you are asking to speak in a stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Hand raised"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the connection add connection modal.
 #: src/features/connection/components/modals/AddConnectionModal.tsx
@@ -19318,9 +19631,19 @@ msgstr ""
 msgid "Hide preview thumbnail"
 msgstr ""
 
+#. Tooltip of the stage header button that closes the requests to speak panel for stage moderators.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Hide requests"
+msgstr ""
+
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
 msgid "Hide the window when minimized and reopen from the tray"
+msgstr ""
+
+#. Accessible label for the X button on the live stage card above the channel list. The card comes back for the next stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Hide this stage"
 msgstr ""
 
 #. Short label in the messages tab. Keep it concise.
@@ -19441,6 +19764,11 @@ msgstr ""
 #. Short label in the connection add connection modal.
 #: src/features/connection/components/modals/AddConnectionModal.tsx
 msgid "Host"
+msgstr ""
+
+#. One-line description of the stage channel type in the create channel modal.
+#: src/features/channel/utils/ChannelCreateModalUtils.ts
+msgid "Host talks and events for a large audience"
 msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -20100,6 +20428,10 @@ msgstr ""
 msgid "In a call"
 msgstr ""
 
+#: src/features/user/components/profile/VoiceActivityCard.tsx
+msgid "In a stage"
+msgstr ""
+
 #. Status label in the mobile direct-call lobby bottom sheet when the user is connected.
 #. Status text in the DM channel header pill while the user is actively in the call on this device.
 #: src/features/channel/components/channel_view/dm_channel_view/shared.ts
@@ -20625,6 +20957,12 @@ msgctxt "invite-noun"
 msgid "Invite"
 msgstr ""
 
+#. Button in the bottom left corner of a stage. Opens the invite modal for this stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgctxt "stage-prejoin-invite"
+msgid "Invite"
+msgstr ""
+
 #. Join source label on the community members page. Shows the invite code the member joined through, in parentheses.
 #: src/features/channel/components/guild_members_page/MemberTableRow.tsx
 msgid "Invite ({sourceInviteCode})"
@@ -20749,6 +21087,11 @@ msgstr ""
 msgid "Invite revoked"
 msgstr ""
 
+#. Disabled button in the requests to speak panel after a moderator invited someone to speak, until that person accepts or declines.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Invite sent"
+msgstr ""
+
 #. Toast confirming a community invite was sent to a DM recipient. guildName is the community name.
 #: src/features/ui/action_menu/items/dm_menu_data/shared.ts
 msgid "Invite sent for {guildName}"
@@ -20764,6 +21107,11 @@ msgstr ""
 msgid "Invite to community"
 msgstr ""
 
+#. Action for stage moderators that invites an audience member to become a speaker. The member has to accept before they are on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Invite to speak"
+msgstr ""
+
 #. Title shown on an invite embed when the invite cannot be resolved due to a non-permanent failure.
 #: src/features/channel/components/InviteEmbed.tsx
 msgid "Invite unavailable"
@@ -20777,6 +21125,11 @@ msgstr ""
 #. Tooltip on the community members page crediting the person who invited this member. inviterDisplay holds the inviter's avatar and name.
 #: src/features/channel/components/guild_members_page/MemberTableRow.tsx
 msgid "Invited by {inviterDisplay}"
+msgstr ""
+
+#. Status in the voice panel and on the stage controls for someone who was invited to speak and has not responded yet.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Invited to speak"
 msgstr ""
 
 #: src/features/invite/components/InviteListItem.tsx
@@ -21048,9 +21401,19 @@ msgstr ""
 msgid "Join P2P calls without asking"
 msgstr ""
 
+#. Button that joins a stage channel as a listener.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Join stage"
+msgstr ""
+
 #. Call-to-action button label on an in-progress call system message.
 #: src/features/channel/components/CallMessage.tsx
 msgid "Join the call"
+msgstr ""
+
+#. Confirm dialog body shown before joining a stage channel from a context where confirmation is required.
+#: src/features/voice/hooks/usePendingVoiceConnection.tsx
+msgid "Join this stage as a listener?"
 msgstr ""
 
 #. Notice above the composer when the user is not a member of the thread.
@@ -21312,6 +21675,11 @@ msgstr ""
 #. Error under the "Quote on the wall" field when the quote has a line break.
 #: src/features/premium/components/operator_pass/OperatorPassWallQuoteField.tsx
 msgid "Keep the quote on one line."
+msgstr ""
+
+#. Error under the stage topic field when the topic is too long. {max} is the largest number of characters allowed.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Keep the topic to {max} characters or fewer."
 msgstr ""
 
 #. Description text in the secrets section.
@@ -21639,6 +22007,11 @@ msgstr ""
 #. Switch label in the leave-group confirmation modal. Suppresses the system leave notice so other members are not pinged.
 #: src/features/guild/hooks/useLeaveGroup.tsx
 msgid "Leave silently"
+msgstr ""
+
+#. Button for a stage speaker that moves them back to the audience and turns off their camera and screen share. They stay connected and keep listening.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Leave the stage"
 msgstr ""
 
 #. Note under the SMTP username and password fields in the setup wizard. SMTP relays on a private network often need no sign-in.
@@ -21990,6 +22363,11 @@ msgstr ""
 msgid "Link preview or embed"
 msgstr ""
 
+#. Screen reader fragment for a link preview (embed) on a message. title is the title of the linked page or post.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "link preview: {title}"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Link previews"
@@ -22107,6 +22485,16 @@ msgstr ""
 msgid "Listed in Explore"
 msgstr ""
 
+#. Button on the live stage card above the channel list. Joins the stage as a listener.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Listen in"
+msgstr ""
+
+#. Status in the voice panel while you are in the audience of a stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Listening"
+msgstr ""
+
 #. Short label in the markdown tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/MarkdownTab.tsx
 msgid "Lists"
@@ -22127,6 +22515,11 @@ msgstr ""
 msgid "Lithuanian"
 msgstr ""
 
+#. Lowercase state label used inside channel-list accessible text for a stage channel with a stage running.
+#: src/features/app/components/layout/ChannelItem.tsx
+msgid "live"
+msgstr ""
+
 #. Badge label shown on a live or actively-streaming surface.
 #: src/features/ui/components/LiveBadge.tsx
 msgid "Live"
@@ -22136,6 +22529,11 @@ msgstr ""
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgctxt "operators-wall-status"
 msgid "Live"
+msgstr ""
+
+#. Label with a green dot at the top of the card that appears above the channel list while a stage in this community is live.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Live now"
 msgstr ""
 
 #. Setting in "Editor settings" of the quick CSS editor. When on, the app changes as you type.
@@ -23216,6 +23614,11 @@ msgstr ""
 msgid "Mentions and timestamps"
 msgstr ""
 
+#. Helper text under the Notify everyone switch in the start stage dialog.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Mentions everyone in this community."
+msgstr ""
+
 #. Description text in the recent mentions page. Preserve {recentMentionsRetentionDays}; it is inserted by code.
 #: src/features/messaging/components/pages/RecentMentionsPage.tsx
 msgid "Mentions of you show up here for {recentMentionsRetentionDays} days."
@@ -23248,12 +23651,9 @@ msgstr ""
 msgid "Menu keybinds"
 msgstr ""
 
-#. Fallback role label used in screen-reader message summaries.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "message"
-msgstr ""
-
+#. Screen reader role name read for each message in a channel, in place of "article".
 #. Short label in the inputs tab. Keep it concise.
+#: src/features/channel/components/ChannelMessage.tsx
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
 msgid "Message"
 msgstr "toki"
@@ -23290,6 +23690,11 @@ msgstr ""
 #. Settings search entry label. Also used as a search synonym in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Message action bar"
+msgstr ""
+
+#. Screen reader label for the row of buttons (react, reply, more) shown on a focused or hovered message.
+#: src/features/channel/components/MessageActionBar.tsx
+msgid "Message actions"
 msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -23357,11 +23762,6 @@ msgstr ""
 msgid "Message forwarded"
 msgstr ""
 
-#. Short label in the channel and chat message group. Keep it concise.
-#: src/features/channel/components/MessageGroup.tsx
-msgid "Message group"
-msgstr ""
-
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Message groups"
@@ -23419,16 +23819,6 @@ msgstr ""
 #. Field label on the details step of the DSA report form (message report). The reporter pastes a direct link to the offending message.
 #: src/features/moderation/components/report/ReportStepDetails.tsx
 msgid "Message link"
-msgstr ""
-
-#. Short label in the channel and chat messages. Keep it concise.
-#: src/features/channel/components/ChannelMessages.tsx
-msgid "Message list"
-msgstr ""
-
-#. Label in the channel and chat messages. Preserve {channelName}; it is inserted by code.
-#: src/features/channel/components/ChannelMessages.tsx
-msgid "Message list for {channelName}"
 msgstr ""
 
 #. Audit log entry label. A message was pinned in a channel.
@@ -23534,6 +23924,11 @@ msgstr ""
 msgid "Messages from people you've blocked don't show up in channels at all"
 msgstr ""
 
+#. Screen reader label for the list of messages in a community channel or thread. Preserve {channelName}; it is inserted by code.
+#: src/features/channel/components/ChannelMessages.tsx
+msgid "Messages in {channelName}"
+msgstr ""
+
 #. Label in the sensitive content tab.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
 msgid "Messages in community channels"
@@ -23552,6 +23947,11 @@ msgstr ""
 #. Description of the followed channels section in the community webhook settings.
 #: src/features/guild/components/modals/guild_tabs/GuildWebhooksTab.tsx
 msgid "Messages published in these announcement channels are copied into your channels."
+msgstr ""
+
+#. Screen reader label for the list of messages in a direct message or group. recipientName is the person or group name.
+#: src/features/channel/components/ChannelMessages.tsx
+msgid "Messages with {recipientName}"
 msgstr ""
 
 #. Plutonium page comparison row label for the bookmark limit.
@@ -23923,6 +24323,11 @@ msgstr ""
 msgid "More options for {name}"
 msgstr ""
 
+#. Accessible label of the menu button in the stage header with Edit topic and End stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "More stage options"
+msgstr ""
+
 #. Submenu label that contains additional sticker context menu actions.
 #: src/features/ui/action_menu/items/ExpressionMenuConfig.ts
 msgid "More sticker actions"
@@ -23997,6 +24402,11 @@ msgstr ""
 msgid "Move back through viewed channel history"
 msgstr ""
 
+#. Keyboard shortcut action label shown in the shortcuts list and keybind editor. The sections are the community list, the channel list, your user area, the messages, the message composer and the member list. Keep short, sentence case.
+#: src/features/input/state/input_keybind/shared.ts
+msgid "Move between sections of the app"
+msgstr ""
+
 #. Row in the quick CSS editor shortcuts dialog.
 #: src/features/theme_settings/components/QuickCssShortcutsModal.tsx
 msgid "Move between the editor and the app"
@@ -24062,6 +24472,11 @@ msgstr ""
 #. Favorites menu submenu label that moves the favorited channel into another favorites category.
 #: src/features/ui/action_menu/FavoritesChannelContextMenu.tsx
 msgid "Move to"
+msgstr ""
+
+#. Menu item that moves a stage speaker back to the audience and turns off their camera and screen share. Moderators can use it on other speakers.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Move to audience"
 msgstr ""
 
 #. Submenu label that moves the selected participant or content into another channel.
@@ -24305,6 +24720,11 @@ msgstr ""
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Mute sounds"
+msgstr ""
+
+#. Button for a stage listener that silences the stage for them only.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Mute stage"
 msgstr ""
 
 #. Action that mutes notifications and unread badges for a thread.
@@ -25411,6 +25831,11 @@ msgstr ""
 msgid "No remaining recipients to create a group DM with."
 msgstr ""
 
+#. Title of the empty requests to speak panel that stage moderators see when nobody is asking to speak.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "No requests"
+msgstr ""
+
 #. Error thrown when a message search returns an empty HTTP body. Reaches the user as a toast or inline error.
 #: src/features/search/utils/SearchUtils.ts
 msgid "No response body received"
@@ -25524,8 +25949,8 @@ msgstr ""
 msgid "No system channel"
 msgstr ""
 
-#. Screen-reader fragment indicating the message has no text body. Lowercase because it appears inside a longer sentence.
-#: src/features/channel/components/ChannelMessage.tsx
+#. Screen reader fragment indicating the message has no text body. Lowercase because it appears inside a longer sentence.
+#: src/features/messaging/utils/MessageAccessibleName.ts
 msgid "no text content"
 msgstr ""
 
@@ -25605,6 +26030,11 @@ msgstr ""
 msgid "No, every username is unique"
 msgstr ""
 
+#. Button in the dialog when the last stage moderator disconnects. Disconnects and keeps the stage live.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "No, just disconnect"
+msgstr ""
+
 #. Setup wizard option that keeps attachments until someone deletes them.
 #: src/features/app/components/setup/SetupAttachmentsStep.tsx
 msgid "No, keep everything"
@@ -25628,6 +26058,16 @@ msgstr ""
 #. Empty-state text in the channel and chat message reactions sheet.
 #: src/features/channel/components/MessageReactionsSheet.tsx
 msgid "Nobody has reacted with this yet."
+msgstr ""
+
+#. Shown in the audience section of a stage when nobody is listening.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Nobody is listening yet."
+msgstr ""
+
+#. Shown in the speakers section of a live stage when nobody is on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Nobody is speaking right now."
 msgstr ""
 
 #: src/features/channel/components/guild_members_page/MembersTableEmptyState.tsx
@@ -25955,6 +26395,11 @@ msgstr ""
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
 msgid "Notify"
+msgstr ""
+
+#. Switch in the start stage dialog that mentions everyone in the community when the stage starts.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Notify @everyone"
 msgstr ""
 
 #. Description text in the channel and chat autocomplete mention. Keep the tone plain and specific.
@@ -26377,6 +26822,11 @@ msgstr ""
 
 #: src/features/voice/components/StreamSettingsMenuContent.tsx
 msgid "Only speakers"
+msgstr ""
+
+#. Line under the "requested to speak" message in the stage chat. That message is shown only to stage moderators and only on their device.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Only stage moderators can see this."
 msgstr ""
 
 #. Tooltip on the 2FA-for-moderation switch in the community moderation settings tab when the viewer is not the owner. Plain explanatory tone.
@@ -26883,6 +27333,11 @@ msgstr ""
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/updater/commands/UpdaterModalCommands.tsx
 msgid "Open software center"
+msgstr ""
+
+#. Button on the profile card that shows someone is in a stage channel. Shown when you are already in the same stage.
+#: src/features/user/components/profile/VoiceActivityCard.tsx
+msgid "Open stage"
 msgstr ""
 
 #. Action that opens the sticker URL in an external browser.
@@ -28102,6 +28557,11 @@ msgstr ""
 msgid "Pick a reverse image search provider"
 msgstr ""
 
+#. Line under the Start stage option that stage moderators see on a stage that has not started.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Pick a topic and go live."
+msgstr ""
+
 #. Title of the picker modal when choosing a translation provider.
 #: src/features/search/components/modals/SearchProviderPickerModal.tsx
 msgid "Pick a translation provider"
@@ -28265,8 +28725,10 @@ msgstr ""
 msgid "Ping: {currentLatency}ms"
 msgstr ""
 
+#. Screen reader fragment for a pinned message. Lowercase because it appears inside a longer sentence.
 #. Screen-reader fragment announcing that the DM list row is pinned. Lowercase fragment.
 #: src/features/channel/components/direct_message/DMListItem.tsx
+#: src/features/messaging/utils/MessageAccessibleName.ts
 msgid "pinned"
 msgstr ""
 
@@ -28452,6 +28914,11 @@ msgstr ""
 #. Button label in a popped-out voice window titlebar that restores the content into the main app window.
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Pop back in"
+msgstr ""
+
+#. Button next to the stage controls, or stage menu item at narrow widths, that opens the stage in a separate window.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Pop out"
 msgstr ""
 
 #. Tooltip / aria label on the voice call footer button that opens the call in a separate window.
@@ -29483,6 +29950,11 @@ msgstr ""
 msgid "Radio group"
 msgstr ""
 
+#. Tooltip of the disabled hand button for a stage listener when the moderators do not allow requests to speak.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Raising your hand is turned off"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "Rate"
@@ -29682,7 +30154,7 @@ msgstr ""
 msgid "Recently active"
 msgstr ""
 
-#. placeholder {0}: ChannelUtils.getIcon(channel, {size: 16, className: styles.channelIcon})
+#. placeholder {0}: renderChannelIcon(channel)
 #. placeholder {1}: channel.name
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "Recipients will be taken to {0} <0>{1}</0>"
@@ -30735,6 +31207,11 @@ msgstr ""
 msgid "Reply to messages above or below"
 msgstr ""
 
+#. Screen reader fragment in the spoken summary of a message that replies to another message. Lowercase because it appears inside a longer sentence. authorName is who wrote the message being replied to.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "replying to {authorName}"
+msgstr ""
+
 #. TTS sentence spoken for a reply message. {replyAuthorName} is the original author, {authorName} is the replier, {formatted} is the speakable message body.
 #: src/features/voice/utils/TtsTextFormatter.ts
 msgid "Replying to {replyAuthorName}, {authorName} said: {formatted}"
@@ -30833,6 +31310,13 @@ msgstr ""
 msgid "Request export"
 msgstr ""
 
+#. Permission name: allows members in the audience of a stage channel to ask to become a speaker. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#. Tooltip of the hand button for a stage listener. Asks the moderators to let them speak.
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Request to speak"
+msgstr ""
+
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthScopesStep.tsx
 msgid "Requested scopes"
 msgstr ""
@@ -30840,6 +31324,16 @@ msgstr ""
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/PrivacySafetySections.ts
 msgid "Requests"
+msgstr ""
+
+#. Heading of the list of stage listeners who asked to speak. Also the label of the button that opens it. Shown to stage moderators.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Requests to speak"
+msgstr ""
+
+#. Line under No requests in the empty requests to speak panel for stage moderators.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Requests to speak will show up here."
 msgstr ""
 
 #. Switch label in the community moderation settings tab. Requires moderators to have two-factor auth enabled before they can ban, kick, time out, or delete messages. Security-sensitive; keep tone plain.
@@ -31837,6 +32331,7 @@ msgstr ""
 #. Button or menu action label in the rename channel modal. Keep it concise.
 #. Button that saves the Operators' wall settings.
 #. Button that saves the forum tag editor or tag picker.
+#. Confirm button of the edit topic dialog for a live stage.
 #. Confirm button on the alert shown before saving an edit to a published announcement message.
 #. Save button in the community-folder settings modal footer.
 #: src/features/app/components/dialogs/shared/MobileSettingsComponents.tsx
@@ -31862,6 +32357,7 @@ msgstr ""
 #: src/features/user/components/modals/NoteEditSheet.tsx
 #: src/features/user/components/modals/tabs/chat_settings_tab/AddCustomSearchEngineModal.tsx
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Save"
 msgstr ""
 
@@ -33721,6 +34217,11 @@ msgstr ""
 msgid "Set the topic to {text}"
 msgstr ""
 
+#. Activity log detail row under a started stage. Past tense record, never an instruction. {topic} is the stage topic, shown as quoted text by the app.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogStagePresentation.ts
+msgid "Set the topic to {topic}"
+msgstr ""
+
 #. Activity log detail line under a community settings update, shown when the community got a vanity URL, its custom invite link, when it had none. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person. Set is past tense here. {code} is the new vanity URL code, shown as boxed text.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogGuildMessages.ts
 msgid "Set the vanity URL to {code}"
@@ -34491,6 +34992,11 @@ msgstr ""
 msgid "Show quick reactions"
 msgstr ""
 
+#. Tooltip of the stage header button that opens the requests to speak panel for stage moderators.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Show requests"
+msgstr ""
+
 #. Short label for an advanced message input preference.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedChatControls.tsx
 msgid "Show saved media in expression autocomplete"
@@ -35019,6 +35525,16 @@ msgstr ""
 #. Accessible skip-link label for keyboard users.
 #: src/app/SkipToContentLink.tsx
 msgid "Skip to content"
+msgstr ""
+
+#. Skip link for keyboard and screen reader users. Moves focus to the box where you type a message.
+#: src/app/SkipToContentLink.tsx
+msgid "Skip to message composer"
+msgstr ""
+
+#. Skip link for keyboard and screen reader users. Moves focus to the newest message in the open channel.
+#: src/app/SkipToContentLink.tsx
+msgid "Skip to messages"
 msgstr ""
 
 #. Color name. Names a suggested theme color in the setup wizard branding step and is read out by screen readers.
@@ -35605,11 +36121,28 @@ msgstr ""
 msgid "Speak now. Press Stop when you are done, and you can trim the recording afterwards."
 msgstr ""
 
+#. Button for a stage moderator in the audience that puts them on stage right away.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Speak on stage"
+msgstr ""
+
 #. Fallback speaker label in the voice settings menu when the OS does not report a device name.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#. Status in the voice panel while you are on stage and can talk.
 #: src/features/user/components/settings_utils/section_registry/VoiceVideoSections.ts
+#: src/features/voice/utils/StageMessageDescriptors.ts
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Speaker"
+msgstr ""
+
+#. Heading above the people who can talk in a stage channel.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Speakers"
+msgstr ""
+
+#. Body of the confirmation dialog before a moderator ends a live stage, when the moderator cannot disconnect people.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Speakers move to the audience and nobody is disconnected."
 msgstr ""
 
 #. Short label in the markdown tab. Keep it concise.
@@ -35697,8 +36230,8 @@ msgstr ""
 msgid "Splash images cannot be animated. Use a static image."
 msgstr ""
 
-#. TTS substitution token spoken in place of spoiler-tagged content. Lowercase, mid-sentence.
-#: src/features/voice/utils/TtsTextFormatter.ts
+#. Word read aloud by screen readers and text to speech in place of hidden spoiler text. Lowercase because it appears inside a longer sentence.
+#: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "spoiler"
 msgstr ""
 
@@ -35778,6 +36311,75 @@ msgstr ""
 #. Section label for staff-only menu items.
 #: src/features/ui/action_menu/items/StaffDeveloperUserControlsMenuItem.tsx
 msgid "Staff controls"
+msgstr ""
+
+#. Channel type chip label for a stage channel. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#. Channel type option in the create channel modal. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#. Section heading in the permission editor for permissions that only apply to stage channels. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#: src/features/app/components/layout/MobileBottomNav.tsx
+#: src/features/channel/utils/ChannelCreateModalUtils.ts
+#: src/features/channel/utils/ChannelUtils.tsx
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Stage"
+msgstr ""
+
+#. Channel type chip label for a mature-content stage channel. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#: src/features/channel/utils/ChannelUtils.tsx
+msgid "Stage (mature)"
+msgstr ""
+
+#. Generic channel-type token used inside a wider delete confirmation string.
+#. Lowercase channel type label used inside channel-list accessible text. A stage is a live event where a few speakers talk.
+#: src/features/app/components/layout/ChannelItem.tsx
+#: src/features/ui/action_menu/items/ChannelMenuItems.tsx
+msgid "stage channel"
+msgstr ""
+
+#. Generic label for a stage channel type. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#: src/features/i18n/utils/CommonMessageDescriptors.ts
+msgid "Stage channel"
+msgstr ""
+
+#. Activity log action filter option for stages that were ended.
+#: src/features/app/config/AuditLogConstants.ts
+msgid "Stage ended"
+msgstr ""
+
+#. Overlay text shown in the in-app stage area while the stage view is in a separate popped-out window.
+#: src/features/voice/components/popout/PoppedOutOverlay.tsx
+msgid "Stage is popped out"
+msgstr ""
+
+#. Tooltip on the badge that marks a stage moderator on a speaker tile.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Stage moderator"
+msgstr ""
+
+#. Activity log action filter option for stages that were started in a stage channel.
+#: src/features/app/config/AuditLogConstants.ts
+msgid "Stage started"
+msgstr ""
+
+#. Label of the topic field in the start stage and edit topic dialogs.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Stage topic"
+msgstr ""
+
+#. Activity log action filter option for live stages whose topic was changed.
+#: src/features/app/config/AuditLogConstants.ts
+msgid "Stage updated"
+msgstr ""
+
+#. Aria label for the compact stage view. {statusText} is one of the connection status strings.
+#: src/features/voice/components/compact_voice_call_view/shared.ts
+msgid "Stage. {statusText}."
+msgstr ""
+
+#. Error shown when someone tries to join a stage channel while stages are turned off for the community.
+#. Toast shown when stage channels are turned off for the community or the instance.
+#: src/features/voice/commands/StageCommands.ts
+#: src/features/voice/engine/media_engine_facade/shared.ts
+msgid "Stages aren't available in this community right now."
 msgstr ""
 
 #. Short label in the hdr tab. Keep it concise.
@@ -35926,6 +36528,11 @@ msgstr ""
 #. Native macOS Edit > Speech submenu item that starts reading the selected text aloud. Imperative verb.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Start speaking"
+msgstr ""
+
+#. Button for stage moderators that starts a live stage in a stage channel.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Start stage"
 msgstr ""
 
 #. Button in the dialog offering to start a call in peer-to-peer mode. Starts an ordinary call that goes through a server instead.
@@ -36092,9 +36699,7 @@ msgid "Stereo microphone"
 msgstr ""
 
 #. Label for the has:sticker filter option in the mobile channel search sheet.
-#. Screen-reader fragment listing one sticker on a message. Lowercase because it appears inside a longer sentence.
 #: src/features/channel/components/bottomsheets/ChannelSearchBottomSheet.tsx
-#: src/features/channel/components/ChannelMessage.tsx
 msgid "sticker"
 msgstr ""
 
@@ -37381,6 +37986,11 @@ msgstr ""
 msgid "That code is not valid on {instanceHost}. Check the code in the {productName} app and try again."
 msgstr ""
 
+#. Calm error under the date of birth field when the date is less than 5 years ago, today or in the future, which usually means the wrong year was picked.
+#: src/features/auth/flow/DateOfBirthField.tsx
+msgid "That date of birth doesn't look right. Check the year."
+msgstr ""
+
 #. Body of the passkey page after the passkey prompt failed or was dismissed. Keep plain.
 #: src/features/auth/passkey_migration/PasskeyBridgePage.tsx
 msgid "That didn't work. Try again or cancel."
@@ -37704,6 +38314,10 @@ msgid "The new price is already scheduled for {effectiveDate}."
 msgstr ""
 
 #: src/features/channel/components/modals/ChannelDuplicateModal.tsx
+msgid "The new stage channel will reuse the permissions, participant limit, and bitrate from <0>{channelLabel}</0>."
+msgstr ""
+
+#: src/features/channel/components/modals/ChannelDuplicateModal.tsx
 msgid "The new voice channel will reuse the permissions, user limit, and bitrate from <0>{channelLabel}</0>."
 msgstr ""
 
@@ -37739,6 +38353,11 @@ msgstr ""
 #. Text under the heading #operators in Fluxer Labs on a slide in the Operator Pass checkout dialog. The pass is the Operator Pass. #operators is the channel's literal name, keep it unchanged. Opens #operators to talk about means the pass gives access to the channel, where people talk about self-hosting, bots and the API. Hampus is a person's first name, keep it as is. Who created {productName} describes him as the person who started and made the software. Use past tense. Joins in when he can means Hampus takes part in the conversation when he has time, never that he answers questions or gives support. Warm and plain, never salesy. No dashes as punctuation and no semicolons.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "The pass opens #operators to talk about self-hosting, bots and the API. Hampus, who created {productName}, joins in when he can."
+msgstr ""
+
+#. Error shown in the desktop app after a passkey sign-in prompt ends on a computer whose system prompt has no option to use a passkey from a phone. "Sign in with your browser" is the label of a button on the same screen.
+#: src/features/auth/utils/PasskeyErrorMessages.ts
+msgid "The passkey prompt ended. On this computer the app can't use a passkey from your phone. To use your phone, choose Sign in with your browser."
 msgstr ""
 
 #. Error shown when the browser passkey prompt ends without a passkey.
@@ -37825,6 +38444,23 @@ msgstr ""
 #. Where the favicon appears and the recommended format, in the setup wizard. size is a file size such as 10 MB.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "The small image in the browser tab. Use a square PNG, at least 64 by 64 pixels and up to {size}."
+msgstr ""
+
+#. Plain text of the system message posted when a stage ends on its own. {topic} is the stage topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "The stage {topic} ended."
+msgstr ""
+
+#. Plain text of the system message posted when a stage ends on its own.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "The stage ended."
+msgstr ""
+
+#. Toast shown when inviting or promoting a stage speaker would go over the speaker limit.
+#: src/features/voice/commands/StageCommands.ts
+msgid "The stage is full."
 msgstr ""
 
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor.
@@ -38919,6 +39555,11 @@ msgstr ""
 msgid "This member isn't connected to voice anymore."
 msgstr ""
 
+#. Toast shown when a stage action targets someone who has left the stage.
+#: src/features/voice/commands/StageCommands.ts
+msgid "This member isn't in the stage anymore."
+msgstr ""
+
 #. Forward dialog error shown when the forwarded message contains media that is only allowed in mature channels and the target channel is not a mature channel.
 #: src/features/app/components/dialogs/shared/UseForwardDestinations.ts
 msgid "This message can only be forwarded to mature channels"
@@ -39107,6 +39748,36 @@ msgstr ""
 #. Error in the browser when the sign-in request from the desktop app no longer exists, because it expired or the app cancelled it. productName is the app name, such as Fluxer.
 #: src/features/auth/flow/auth_login_core/useDesktopHandoffFlow.ts
 msgid "This sign-in request expired or was cancelled in the {productName} app. Start again from the app."
+msgstr ""
+
+#. Error shown when the gateway this session is connected to does not support stage channels yet, for example during an update.
+#: src/features/voice/engine/media_engine_facade/shared.ts
+msgid "This stage can't be joined from this connection yet. Reload Fluxer and try again."
+msgstr ""
+
+#. Shown in a stage channel for a few minutes after the live stage ended.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "This stage has ended"
+msgstr ""
+
+#. Shown in the speakers section to people still in a stage channel for a few minutes after the live stage ended.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "This stage has ended."
+msgstr ""
+
+#. Shown in a stage channel when no stage is live. A stage is a live event where a few speakers talk to an audience.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "This stage hasn't started yet"
+msgstr ""
+
+#. Error shown when someone tries to join a stage channel that already has as many people as it can hold.
+#: src/features/voice/engine/media_engine_facade/shared.ts
+msgid "This stage is full right now. Try again in a little while."
+msgstr ""
+
+#. Toast shown when a stage action needs a live stage, for example when the stage ended or has not started yet.
+#: src/features/voice/commands/StageCommands.ts
+msgid "This stage isn't live."
 msgstr ""
 
 #. Label above the community a sticker comes from in the sticker info card.
@@ -39318,6 +39989,11 @@ msgstr ""
 #. Channel type chip label for a thread inside a text channel.
 #: src/features/channel/utils/ChannelUtils.tsx
 msgid "Thread"
+msgstr ""
+
+#. Screen reader fragment for a thread started from a message. threadName is the thread name, messageCount is text such as "4 messages".
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "thread {threadName}, {messageCount}"
 msgstr ""
 
 #. Activity log action filter option for threads that were started.
@@ -39701,6 +40377,11 @@ msgstr ""
 #. Error message in the max guilds modal.
 #: src/features/guild/components/alerts/MaxGuildsModal.tsx
 msgid "Too many communities"
+msgstr ""
+
+#. Toast shown when raising a hand in a stage fails because too many people are already asking to speak.
+#: src/features/voice/commands/StageCommands.ts
+msgid "Too many people are asking to speak right now."
 msgstr ""
 
 #: src/features/platform/transport/RestTransport.ts
@@ -40960,6 +41641,11 @@ msgstr ""
 #: src/features/app/components/layout/UserArea.tsx
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Unmute microphone"
+msgstr ""
+
+#. Button for a stage listener that turns the stage sound back on for them.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Unmute stage"
 msgstr ""
 
 #. Action that unmutes a thread.
@@ -43091,6 +43777,11 @@ msgstr ""
 msgid "Waiting for slowmode in one or more selected channels to expire."
 msgstr ""
 
+#. Shown in the speakers section to listeners who joined a stage that has not started yet.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Waiting for the stage to start."
+msgstr ""
+
 #. Label in the messages tab.
 #: src/features/user/components/modals/tabs/appearance_tab/MessagesTab.tsx
 msgid "Waiting for you to..."
@@ -43742,6 +44433,11 @@ msgstr ""
 msgid "What to search for."
 msgstr ""
 
+#. Placeholder of the topic field in the start stage dialog.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "What will you be talking about?"
+msgstr ""
+
 #. Informational overlay on your own screen-share tile while the shared screen or window sends no new frames, for example when it is static or minimised. Not an error.
 #: src/features/voice/components/VoiceParticipantTile.tsx
 msgid "What you're sharing isn't updating"
@@ -44033,6 +44729,11 @@ msgstr ""
 #. Audio device label prefix for the operating system default audio device on Windows.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "Windows default"
+msgstr ""
+
+#. Error shown in the Windows desktop app when Windows refuses a passkey prompt because another passkey request is still open on the computer.
+#: src/features/auth/utils/PasskeyErrorMessages.ts
+msgid "Windows is still busy with another passkey request, maybe from another app or a browser tab. Close any open passkey prompt and try again."
 msgstr ""
 
 #. Switch description in the leave-community or leave-group confirmation. Warns that deleting the caller's messages is destructive.
@@ -44408,6 +45109,11 @@ msgstr ""
 msgid "You can get the full {amount} back until {date}. This also ends your subscription right away."
 msgstr ""
 
+#. Shown to listeners on a stage that has not started yet, above the Join stage button.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You can join now and wait."
+msgstr ""
+
 #: src/features/premium/components/pages/PremiumCallbackPage.tsx
 msgid "You can now close this tab and return to the app."
 msgstr ""
@@ -44587,6 +45293,11 @@ msgstr ""
 #. Title of the error modal shown when the user is banned from a community in Explore.
 #: src/features/discovery/commands/DiscoveryJoinCommands.tsx
 msgid "You can't join this community"
+msgstr ""
+
+#. Tooltip on the disabled join button of the profile card that shows someone is in a stage channel.
+#: src/features/user/components/profile/VoiceActivityCard.tsx
+msgid "You can't join this stage"
 msgstr ""
 
 #. Label in the user settings voice activity card. Keep the tone plain and specific.
@@ -44811,6 +45522,21 @@ msgstr ""
 #. Body of the error modal shown when the user is banned from a community in Explore.
 #: src/features/discovery/commands/DiscoveryJoinCommands.tsx
 msgid "You have been banned from this community."
+msgstr ""
+
+#. Desktop notification when a stage moderator invites you to speak. {channel} is the stage channel name and {topic} the stage topic.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You have been invited to speak in {channel} about {topic}."
+msgstr ""
+
+#. Desktop notification when a stage moderator invites you to speak in a stage that has not started yet. {channel} is the stage channel name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You have been invited to speak in {channel}."
+msgstr ""
+
+#. Bar at the top of the app when a stage moderator invited you to speak. Next to it are Accept and Decline buttons.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You have been invited to speak."
 msgstr ""
 
 #: src/features/channel/components/barriers/BarrierComponents.tsx
@@ -45269,6 +45995,11 @@ msgstr ""
 msgid "You're streaming!"
 msgstr ""
 
+#. Body of the dialog when the last stage moderator on stage disconnects from a live stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You're the last moderator on stage."
+msgstr ""
+
 #: src/features/channel/components/barriers/BarrierComponents.tsx
 msgid "You're timed out. Messaging, reactions, and voice are paused until the timeout expires."
 msgstr ""
@@ -45587,6 +46318,11 @@ msgstr ""
 #. Body of the modal that asks the user to save an updated passkey when they signed in with a phone or security key. name is the name the user gave the passkey. Keep plain.
 #: src/features/auth/passkey_migration/PasskeyUpdateModal.tsx
 msgid "Your device will ask you to save an updated passkey for {name}. Use the same phone or security key you just used."
+msgstr ""
+
+#. Toast shown when raising a hand in a stage fails because the time sent from the device is far in the future.
+#: src/features/voice/commands/StageCommands.ts
+msgid "Your device's clock is set too far ahead. Check its date and time, then raise your hand again."
 msgstr ""
 
 #: src/features/auth/components/pages/VerifyEmailPage.tsx

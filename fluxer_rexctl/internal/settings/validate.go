@@ -83,6 +83,8 @@ func validFolder(v string) error {
 
 var networkName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]*$`)
 
+var aliasName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$`)
+
 func validNetwork(v string) error {
 	switch {
 	case v == "":
@@ -91,6 +93,15 @@ func validNetwork(v string) error {
 		return errors.New("Use the name of a network, like br0, as docker network ls shows it.")
 	case v == "host" || v == "none":
 		return errors.New("Use a network that gives Fluxer's container its own address, like a bridge, macvlan or ipvlan network.")
+	}
+	return nil
+}
+
+func validAliases(v string) error {
+	for a := range strings.SplitSeq(v, ",") {
+		if a = strings.TrimSpace(a); a != "" && !aliasName.MatchString(a) {
+			return errors.New("Use host names of letters, digits, dots, dashes and underscores, separated by commas, like edge.")
+		}
 	}
 	return nil
 }
@@ -240,6 +251,22 @@ func validURL(v string) error {
 func validImage(v string) error {
 	if _, err := reference.ParseNormalizedNamed(v); err != nil {
 		return errors.New("Use an image reference such as postgres:16-alpine.")
+	}
+	return nil
+}
+
+func validRepository(v string) error {
+	if v == "" {
+		return nil
+	}
+	named, err := reference.ParseNormalizedNamed(v)
+	if err != nil || strings.Contains(v, "://") {
+		return errors.New("Use an image repository such as localhost/fluxer or registry.example.com/me/fluxer.")
+	}
+	_, tagged := named.(reference.Tagged)
+	_, digested := named.(reference.Digested)
+	if tagged || digested {
+		return errors.New("Leave out the tag. rexctl adds the release version, such as :2026.1201.31153.")
 	}
 	return nil
 }

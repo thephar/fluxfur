@@ -138,6 +138,23 @@ pub fn set_typing(
   update(state, session, entry.set_typing(_, flag))
 }
 
+pub fn renew_sync(
+  state: GuildState,
+  session: SessionId,
+  nonce: Int,
+) -> GuildState {
+  let key = session_id_to_string(session)
+  case
+    table.get(guild_state.sessions(state), session),
+    guild_state.sync_nonce(state, key) == nonce
+  {
+    Some(_), False ->
+      update(state, session, entry.set_synced(_, False))
+      |> guild_state.set_sync_nonce(key, nonce)
+    _, _ -> state
+  }
+}
+
 pub fn send_guild_sync(state: GuildState, session: SessionId) -> GuildState {
   case table.get(guild_state.sessions(state), session) {
     None -> state

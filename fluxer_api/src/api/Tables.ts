@@ -42,10 +42,8 @@ import {
 	AUTH_SESSION_BY_APP_CHANNEL_COLUMNS,
 	AUTH_SESSION_COLUMNS,
 	AUTH_SESSION_TOMBSTONE_COLUMNS,
-	AUTHORIZED_IP_COLUMNS,
-	AUTHORIZED_IP_TRUST_KEY_COLUMNS,
-	type AuthorizedIpRow,
-	type AuthorizedIpTrustKeyRow,
+	AUTHORIZED_NETWORK_COLUMNS,
+	type AuthorizedNetworkRow,
 	type AuthSessionByAppChannelRow,
 	type AuthSessionRow,
 	type AuthSessionTombstoneRow,
@@ -266,6 +264,7 @@ import {
 	USER_REPORT_SUBMISSION_BY_REPORTER_COLUMNS,
 	type UserReportSubmissionByReporterRow,
 } from '@app/api/database/types/ReportTypes';
+import {STAGE_INSTANCE_COLUMNS, type StageInstanceRow} from '@app/api/database/types/StageTypes';
 import {
 	STORE_ACCOUNT_TOKEN_BY_USER_COLUMNS,
 	STORE_ACCOUNT_TOKEN_COLUMNS,
@@ -1166,15 +1165,12 @@ export const IpAuthorizationTokens = defineTable<IpAuthorizationTokenRow, 'token
 	primaryKey: ['token_', 'user_id'],
 	defaultTtlSeconds: seconds('30 minutes'),
 });
-export const AuthorizedIps = defineTable<AuthorizedIpRow, 'user_id' | 'ip'>({
-	name: 'authorized_ips_v2',
-	columns: AUTHORIZED_IP_COLUMNS,
-	primaryKey: ['user_id', 'ip'],
-});
-export const AuthorizedIpTrustKeys = defineTable<AuthorizedIpTrustKeyRow, 'user_id' | 'trust_key'>({
-	name: 'authorized_ip_trust_keys_v1',
-	columns: AUTHORIZED_IP_TRUST_KEY_COLUMNS,
-	primaryKey: ['user_id', 'trust_key'],
+export const AuthorizedNetworks = defineTable<AuthorizedNetworkRow, 'user_id' | 'network_hash', 'user_id'>({
+	name: 'authorized_networks_v1',
+	columns: AUTHORIZED_NETWORK_COLUMNS,
+	primaryKey: ['user_id', 'network_hash'],
+	partitionKey: ['user_id'],
+	defaultTtlSeconds: seconds('90 days'),
 });
 export const PasswordChangeTickets = defineTable<PasswordChangeTicketRow, 'ticket'>({
 	name: 'password_change_tickets',
@@ -1563,4 +1559,10 @@ export const VoiceP2pConnectionReports = defineTable<VoiceP2pConnectionReportRow
 	columns: VOICE_P2P_CONNECTION_REPORT_COLUMNS,
 	primaryKey: ['user_id', 'report_id'],
 	defaultTtlSeconds: seconds('180 days'),
+});
+export const StageInstances = defineTable<StageInstanceRow, 'guild_id' | 'channel_id', 'guild_id'>({
+	name: 'stage_instances',
+	columns: STAGE_INSTANCE_COLUMNS,
+	primaryKey: ['guild_id', 'channel_id'],
+	partitionKey: ['guild_id'],
 });

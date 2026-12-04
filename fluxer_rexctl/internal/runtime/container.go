@@ -36,15 +36,14 @@ import (
 )
 
 const (
-	ImageRepo            = "ghcr.io/fluxerapp/fluxer"
-	imageRepoEnv         = "REXCTL_IMAGE_REPO"
+	StockRepo            = settings.StockRepository
 	ContainerData        = native.ContainerData
 	containerEnvFile     = ContainerData + "/fluxer.env"
 	containerSecrets     = "secrets.env"
 	containerModes       = "modes.env"
 	containerStampRel    = "VERSION"
 	ContainerStop        = 130 * time.Second
-	ContainerUID         = 65532
+	ContainerUID         = native.ContainerUID
 	restartUnlessStopped = "unless-stopped"
 	restartAlways        = "always"
 	restartNever         = "no"
@@ -62,16 +61,18 @@ const (
 	proxyContainerTCP    = "tcp"
 )
 
-func imageRepo() string {
-	if v := strings.TrimSpace(os.Getenv(imageRepoEnv)); v != "" {
-		return v
+func ImageRepo(inst *instance.Instance) string {
+	if inst == nil || inst.State == nil {
+		return settings.Repository(nil)
 	}
-	return ImageRepo
+	return settings.Repository(inst.State.Settings)
 }
 
-func ImageRef(version string) string { return imageRepo() + ":" + version }
+func ImageRef(inst *instance.Instance, version string) string {
+	return ImageRepo(inst) + ":" + version
+}
 
-func ImageRepoInUse() string { return imageRepo() }
+func OwnImage(inst *instance.Instance) bool { return !engine.SameRepo(ImageRepo(inst), StockRepo) }
 
 var imageDigest string
 
@@ -79,8 +80,8 @@ var digestPattern = regexp.MustCompile(`^sha256:[0-9a-f]{64}$`)
 
 var ErrImageDigest = errors.New("runtime: the downloaded image doesn't match the digest built into this rexctl")
 
-func pinnedDigest(version string) string {
-	if version != stack.EmbeddedRelease() || imageRepo() != ImageRepo || !digestPattern.MatchString(imageDigest) {
+func pinnedDigest(inst *instance.Instance, version string) string {
+	if version != stack.EmbeddedRelease() || OwnImage(inst) || !digestPattern.MatchString(imageDigest) {
 		return ""
 	}
 	return imageDigest
@@ -153,7 +154,7 @@ func restartPolicy(inst *instance.Instance) string {
 func ContainerSpec(inst *instance.Instance, version string, env map[string]string) engine.SingleSpec {
 	s := engine.SingleSpec{
 		Name:        ContainerName(inst),
-		Image:       ImageRef(version),
+		Image:       ImageRef(inst, version),
 		Cmd:         []string{"run", "--config", containerEnvFile, "--caddy-dir", containerCaddyDir},
 		Env:         []string{"FLUXER_BACKUP_ON_UPGRADE=false"},
 		Labels:      map[string]string{LabelManagedBy: ManagedByRexctl, LabelVersion: version},
@@ -167,6 +168,7 @@ func ContainerSpec(inst *instance.Instance, version string, env map[string]strin
 	}
 	if s.Network != "" {
 		s.Address = strings.TrimSpace(inst.State.Settings[settings.NetworkAddress])
+		s.Aliases = settings.Aliases(inst.State.Settings)
 	}
 	if inst.State.BootService == instance.BootServiceOff {
 		s.Restart = restartNever
@@ -193,6 +195,9 @@ func specHash(s engine.SingleSpec) string {
 	}
 	if s.Network != "" {
 		fmt.Fprintf(h, "%s\x00%s\x00%t\x00", s.Network, s.Address, s.KeepDefault)
+		if len(s.Aliases) > 0 {
+			fmt.Fprintf(h, "%q\x00", s.Aliases)
+		}
 	}
 	return hex.EncodeToString(h.Sum(nil))[:16]
 }
@@ -209,6 +214,7 @@ type containerEngine interface {
 	LocalImage(ctx context.Context, ref string) (string, bool, error)
 	RepoDigestOf(ctx context.Context, ref string) string
 	RepoDigestsOf(ctx context.Context, ref string) []string
+	ForeignPlatform(ctx context.Context, ref string) (string, bool)
 	RemoveImages(ctx context.Context, refs []string) error
 	DialSingle(ctx context.Context, name string, command ...string) (net.Conn, error)
 	ExecSingle(ctx context.Context, name string, o engine.ExecOptions, command ...string) error
@@ -339,7 +345,7 @@ func (r *containerRT) Status(ctx context.Context) (Status, error) {
 	}
 	if v := c.Labels[LabelVersion]; v != "" {
 		st.RunningRelease = v
-	} else if _, tag, ok := strings.Cut(strings.TrimPrefix(c.Image, imageRepo()), ":"); ok && release.Valid(tag) {
+	} else if _, tag, ok := strings.Cut(strings.TrimPrefix(c.Image, ImageRepo(r.inst)), ":"); ok && release.Valid(tag) {
 		st.RunningRelease = tag
 	}
 	ns := r.n.Status(ctx)
@@ -872,7 +878,7 @@ func (r *containerRT) plan(o UninstallOptions) Removal {
 		rm.Goes, rm.Stays = folderRows(r.inst, o, rm.Goes, rm.Stays)
 	}
 	if !o.KeepData {
-		rm.Goes = append(rm.Goes, ui.KV{Key: "Images", Value: imageRepo() + ", unless another container uses them"})
+		rm.Goes = append(rm.Goes, ui.KV{Key: "Images", Value: ui.JoinAnd(Repos(r.inst)) + ", unless another container uses them"})
 	}
 	rm.Goes, rm.Stays = backupRows(r.inst, o, rm.Goes, rm.Stays)
 	rm.Goes = append(rm.Goes, firewallRows(r.inst)...)
@@ -916,12 +922,8 @@ func (r *containerRT) Uninstall(ctx context.Context, s *ui.Step, o UninstallOpti
 			r.u.Detail("%v", err)
 			left = append(left, "Your data is still in "+DataFolder(r.inst)+".")
 		}
-		if tags, err := e.ImageTags(ctx, imageRepo()); err == nil {
-			for _, tag := range tags {
-				if err := e.RemoveImages(ctx, []string{ImageRef(tag)}); err != nil && !engine.InUse(err) {
-					r.u.Detail("%v", err)
-				}
-			}
+		if err := pruneImages(ctx, e, Repos(r.inst), nil); err != nil {
+			r.u.Detail("%v", err)
 		}
 	}
 	stillThere(s, append(left, closeFirewall(ctx, r.inst)...))

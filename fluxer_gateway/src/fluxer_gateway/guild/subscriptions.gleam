@@ -78,9 +78,10 @@ fn apply(
       }
     Some(found) -> {
       let state = apply_activity(state, ref, found, subscription)
+      let ordered = unified.ordered(subscription)
       let state =
         list.fold(subscription.channels, state, fn(acc, pair) {
-          subscribe_list(acc, ref, pair.0, pair.1)
+          subscribe_list(acc, ref, pair.0, pair.1, ordered)
         })
       apply_rest(state, ref, key, subscription)
     }
@@ -98,6 +99,10 @@ fn apply_activity(
     Some(True) -> #(passive.set_active(state, ref.id), !was_active)
     Some(False) -> #(passive.set_passive(state, ref.id), was_active)
     None -> #(state, False)
+  }
+  let state = case subscription.sync_nonce {
+    Some(nonce) -> passive.renew_sync(state, ref.id, nonce)
+    None -> state
   }
   case subscription.sync || changed {
     True -> passive.send_guild_sync(state, ref.id)
@@ -168,9 +173,9 @@ fn prepare(
 ) -> #(GuildState, List(member_list.Wanted)) {
   let ref = found.ref
   let key = session.session_id_to_string(ref.id)
-  let #(state, pairs) =
-    list.fold(list_pacer.requests(found), #(state, []), fn(acc, request) {
-      let #(state, pairs) = acc
+  let #(state, pairs, ordered) =
+    list.fold(list_pacer.requests(found), #(state, [], False), fn(acc, request) {
+      let #(state, pairs, ordered) = acc
       case parse(state, request.data) {
         None -> acc
         Some(subscription) ->
@@ -180,7 +185,11 @@ fn prepare(
               let state =
                 apply_activity(state, ref, entry, subscription)
                 |> apply_rest(ref, key, subscription)
-              #(state, list.append(pairs, subscription.channels))
+              let ordered = case subscription.channels {
+                [] -> ordered
+                _ -> unified.ordered(subscription)
+              }
+              #(state, list.append(pairs, subscription.channels), ordered)
             }
           }
       }
@@ -204,13 +213,14 @@ fn prepare(
                 channel:,
                 ranges:,
                 full: found.resync || changed,
+                ordered:,
               ),
               ..wanted
             ])
             _, Error(_) -> #(state, resync_current(found, wanted))
           }
         Held(None, _, True), Some(held) -> #(
-          subscribe_list(state, ref, held, []),
+          subscribe_list(state, ref, held, [], ordered),
           wanted,
         )
         _, _ -> #(state, resync_current(found, wanted))
@@ -319,6 +329,7 @@ fn subscribe_list(
   ref: SessionRef,
   channel_int: Int,
   ranges: List(#(Int, Int)),
+  ordered: Bool,
 ) -> GuildState {
   case id.channel_id(channel_int) {
     Ok(channel_id) -> {
@@ -332,6 +343,7 @@ fn subscribe_list(
               ref,
               channel_id,
               ranges,
+              ordered,
               rows.lookup(state),
             )
           guild_metrics.member_list_subscribed(

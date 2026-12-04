@@ -180,7 +180,6 @@ fn run_regular(
     False -> #(state, None)
   }
   let updates_before = member_list_updates_enabled(state)
-  let diff_ops_before = data.diff_ops_enabled(guild_state.guild_data(state))
   let before = state
   let prior = model_events.prior(state, name, raw)
   let applied = update.apply_event(state, name, raw)
@@ -206,11 +205,6 @@ fn run_regular(
     True -> list_events
     False -> [list_event.updates(updates_after), ..list_events]
   }
-  let diff_ops_after = data.diff_ops_enabled(guild_state.guild_data(state))
-  let list_events = case diff_ops_before == diff_ops_after {
-    True -> list_events
-    False -> [list_event.diff_ops(diff_ops_after), ..list_events]
-  }
   let #(state, list_dispatches) =
     model.apply_member_list(state, list_events, delta)
   let state = case effects {
@@ -221,7 +215,8 @@ fn run_regular(
   let state =
     guild_state.set_push(
       state,
-      push_dispatch.apply_info(guild_state.push(state), name, raw),
+      push_dispatch.apply_info(guild_state.push(state), name, raw)
+        |> push_dispatch.member_changed(applied.member),
     )
   case full {
     False -> #(state, None)
@@ -509,7 +504,11 @@ fn select(
   let listed = fn(found: #(GuildState, Bool, List(Entry))) {
     #(found.0, found.1, indexed.listed(found.2))
   }
-  case guild_state.is_small_guild(state), indexed.mode() {
+  case
+    guild_state.is_small_guild(state)
+    || filter.is_stage_message(state, name, decorated),
+    indexed.mode()
+  {
     True, _ | False, indexed.Off -> listed(reference(state))
     False, indexed.On ->
       case indexed.targets(state, name, decorated, facts, scope_data, exclude) {
